@@ -91,11 +91,11 @@
   .table-scroll { overflow-x: auto; max-height: 75vh; }
   table { width: 100%; border-collapse: collapse; font-size: 12px; font-variant-numeric: tabular-nums; }
   thead th { position: sticky; top: 0; z-index: 2; background: #171e2d; color: #8f9db7; font-weight: 600; padding: 9px 6px; text-align: right; border-bottom: 1px solid #263044; white-space: nowrap; cursor: pointer; user-select: none; }
-  thead th:first-child, thead th:nth-child(2), thead th:nth-child(12), thead th:nth-child(16) { text-align: left; }
+  thead th:first-child, thead th:nth-child(2), thead th:nth-child(13), thead th:nth-child(15) { text-align: left; }
   thead th:hover { color: #edf2fb; background: #1d2638; }
   thead th.sorted { color: #ff9c9b; }
   tbody td { padding: 7.5px 6px; border-bottom: 1px solid rgba(38, 48, 68, 0.7); text-align: right; white-space: nowrap; }
-  tbody td:first-child, tbody td:nth-child(2), tbody td:nth-child(12), tbody td:nth-child(16) { text-align: left; }
+  tbody td:first-child, tbody td:nth-child(2), tbody td:nth-child(13), tbody td:nth-child(15) { text-align: left; }
   tbody tr { cursor: pointer; transition: background .12s; }
   tbody tr:hover { background: rgba(246, 90, 89, 0.07); }
 
@@ -492,16 +492,15 @@
             <th data-col="high" onclick="sortBy('high')">5.10–7.10 最高</th>
             <th data-col="low" onclick="sortBy('low')">最低点</th>
             <th data-col="mid" onclick="sortBy('mid')">(高+低)/2</th>
+            <th data-col="pct" onclick="sortBy('pct')" class="sorted">差值占现价% ▼</th>
             <th data-col="trim_mid" onclick="sortBy('trim_mid')" title="5.10–7.10 去掉最高/最低2天收盘后的 (收盘次高+收盘次低)/2">去极值中位</th>
+            <th data-col="trim_mid_pct" onclick="sortBy('trim_mid_pct')" title="(去极值中位 - 悠悠现价) ÷ 悠悠现价 × 100%">去极值占现价%</th>
             <th data-col="median_945" onclick="sortBy('median_945')" title="5.10–7.10 区间收盘中位数 × 0.94~0.95（取中值 0.945）">中位数×0.945</th>
+            <th data-col="median_945_pct" onclick="sortBy('median_945_pct')" title="(中位数×0.945 - 悠悠现价) ÷ 悠悠现价 × 100%">中位×0.945占现价%</th>
             <th data-col="cur" onclick="sortBy('cur')" id="thCurPrice">悠悠有品现价</th>
             <th data-col="day_delta_pct" onclick="sortBy('day_delta_pct')">较上次(12-30)</th>
-            <th data-col="diff" onclick="sortBy('diff')">差值</th>
-            <th data-col="pct" onclick="sortBy('pct')" class="sorted">差值占现价% ▼</th>
             <th data-col="tp_group" onclick="sortBy('tp_group')">止盈分组</th>
             <th data-col="tp_price" onclick="sortBy('tp_price')">修正止盈价</th>
-            <th data-col="trim_mid_pct" onclick="sortBy('trim_mid_pct')" title="(去极值中位 - 悠悠现价) ÷ 悠悠现价 × 100%">去极值占现价%</th>
-            <th data-col="median_945_pct" onclick="sortBy('median_945_pct')" title="(中位数×0.945 - 悠悠现价) ÷ 悠悠现价 × 100%">中位×0.945占现价%</th>
             <th data-col="pos" onclick="sortBy('pos')">区间位置</th>
             <th data-col="today_ratio" onclick="sortBy('today_ratio')">今日 / 7日</th>
           </tr>
@@ -524,16 +523,15 @@
           <td>¥8,480.00<span class="sub-date">06-08</span></td>
           <td>¥3,500.00<span class="sub-date">05-26</span></td>
           <td style="font-weight:600;">¥5,990.00</td>
+          <td><span class="pct-pill pct-high">+36.14%</span><span class="sub-date up">+¥1,590.00</span></td>
           <td style="font-weight:700;color:#7dd3fc;" title="5.10–7.10去掉最高/最低2天收盘：次高 ¥7,899.00 (06-07) / 次低 ¥4,097.00 (05-22)">¥5,998.00<span class="sub-date">去高/低2天</span></td>
+          <td title="5.10–7.10去掉最高/最低2天收盘：次高 ¥7,899.00 (06-07) / 次低 ¥4,097.00 (05-22)"><span class="pct-pill pct-high">+36.32%</span><span class="sub-date up">+¥1,598.00</span></td>
           <td style="font-weight:700;color:#d8b4fe;" title="5.10–7.10区间收盘中位数 ¥5,792.00 · ×0.94~0.95 = ¥5,444.48 ~ ¥5,502.40">¥5,473.44<span class="sub-date">中位 ¥5,792</span></td>
+          <td title="5.10–7.10区间收盘中位数 ¥5,792.00 · ×0.94~0.95 = ¥5,444.48 ~ ¥5,502.40"><span class="pct-pill pct-high">+24.40%</span><span class="sub-date up">+¥1,073.44</span></td>
           <td style="font-weight:700;color:#fff;">¥4,400.00<span class="sub-date">在售 159 件 · 差5.5%</span></td>
           <td class="muted">¥0.00<span class="sub-date muted">0.00%</span></td>
-          <td style="font-weight:600;" class="up">+¥1,590.00</td>
-          <td><span class="pct-pill pct-high">+36.14%</span></td>
           <td><span class="tp-pill tp-c">C·打94折</span><span class="sub-date">94折提前出 / 总开关兜底</span></td>
           <td style="font-weight:700;color:#fde68a;">¥5,630.60<span class="sub-date up">距现 +27.97%</span></td>
-          <td title="5.10–7.10去掉最高/最低2天收盘：次高 ¥7,899.00 (06-07) / 次低 ¥4,097.00 (05-22)"><span class="pct-pill pct-high">+36.32%</span><span class="sub-date up">+¥1,598.00</span></td>
-          <td title="5.10–7.10区间收盘中位数 ¥5,792.00 · ×0.94~0.95 = ¥5,444.48 ~ ¥5,502.40"><span class="pct-pill pct-high">+24.40%</span><span class="sub-date up">+¥1,073.44</span></td>
           <td>
             <div class="pos-wrap" title="现价位于 5.10–7.10 最低点~最高点区间的 18.1% 处（中线=50%中位均值）">
               <div class="pos-bar"><div class="pos-mid"></div><div class="pos-dot" style="left:18.1%;background:#f65a59;"></div></div>
@@ -559,16 +557,15 @@
           <td>¥6,400.00<span class="sub-date">06-09</span></td>
           <td>¥2,795.10<span class="sub-date">05-26</span></td>
           <td style="font-weight:600;">¥4,597.55</td>
+          <td><span class="pct-pill pct-high">+36.06%</span><span class="sub-date up">+¥1,218.55</span></td>
           <td style="font-weight:700;color:#7dd3fc;" title="5.10–7.10去掉最高/最低2天收盘：次高 ¥6,000.00 (06-06) / 次低 ¥3,146.00 (05-24)">¥4,573.00<span class="sub-date">去高/低2天</span></td>
+          <td title="5.10–7.10去掉最高/最低2天收盘：次高 ¥6,000.00 (06-06) / 次低 ¥3,146.00 (05-24)"><span class="pct-pill pct-high">+35.34%</span><span class="sub-date up">+¥1,194.00</span></td>
           <td style="font-weight:700;color:#d8b4fe;" title="5.10–7.10区间收盘中位数 ¥4,402.75 · ×0.94~0.95 = ¥4,138.59 ~ ¥4,182.61">¥4,160.60<span class="sub-date">中位 ¥4,403</span></td>
+          <td title="5.10–7.10区间收盘中位数 ¥4,402.75 · ×0.94~0.95 = ¥4,138.59 ~ ¥4,182.61"><span class="pct-pill pct-high">+23.13%</span><span class="sub-date up">+¥781.60</span></td>
           <td style="font-weight:700;color:#fff;">¥3,379.00<span class="sub-date">在售 239 件 · 差2.6%</span></td>
           <td class="down">-¥0.50<span class="sub-date down">-0.01%</span></td>
-          <td style="font-weight:600;" class="up">+¥1,218.55</td>
-          <td><span class="pct-pill pct-high">+36.06%</span></td>
           <td><span class="tp-pill tp-c">C·打94折</span><span class="sub-date">94折提前出 / 总开关兜底</span></td>
           <td style="font-weight:700;color:#fde68a;">¥4,321.70<span class="sub-date up">距现 +27.90%</span></td>
-          <td title="5.10–7.10去掉最高/最低2天收盘：次高 ¥6,000.00 (06-06) / 次低 ¥3,146.00 (05-24)"><span class="pct-pill pct-high">+35.34%</span><span class="sub-date up">+¥1,194.00</span></td>
-          <td title="5.10–7.10区间收盘中位数 ¥4,402.75 · ×0.94~0.95 = ¥4,138.59 ~ ¥4,182.61"><span class="pct-pill pct-high">+23.13%</span><span class="sub-date up">+¥781.60</span></td>
           <td>
             <div class="pos-wrap" title="现价位于 5.10–7.10 最低点~最高点区间的 16.2% 处（中线=50%中位均值）">
               <div class="pos-bar"><div class="pos-mid"></div><div class="pos-dot" style="left:16.2%;background:#f65a59;"></div></div>
@@ -594,16 +591,15 @@
           <td>¥6,900.00<span class="sub-date">06-16</span></td>
           <td>¥2,829.98<span class="sub-date">05-26</span></td>
           <td style="font-weight:600;">¥4,864.99</td>
+          <td><span class="pct-pill pct-high">+35.91%</span><span class="sub-date up">+¥1,285.49</span></td>
           <td style="font-weight:700;color:#7dd3fc;" title="5.10–7.10去掉最高/最低2天收盘：次高 ¥6,498.00 (06-16) / 次低 ¥3,149.00 (05-22)">¥4,823.50<span class="sub-date">去高/低2天</span></td>
+          <td title="5.10–7.10去掉最高/最低2天收盘：次高 ¥6,498.00 (06-16) / 次低 ¥3,149.00 (05-22)"><span class="pct-pill pct-high">+34.75%</span><span class="sub-date up">+¥1,244.00</span></td>
           <td style="font-weight:700;color:#d8b4fe;" title="5.10–7.10区间收盘中位数 ¥5,114.00 · ×0.94~0.95 = ¥4,807.16 ~ ¥4,858.30">¥4,832.73<span class="sub-date">中位 ¥5,114</span></td>
+          <td title="5.10–7.10区间收盘中位数 ¥5,114.00 · ×0.94~0.95 = ¥4,807.16 ~ ¥4,858.30"><span class="pct-pill pct-high">+35.01%</span><span class="sub-date up">+¥1,253.23</span></td>
           <td style="font-weight:700;color:#fff;">¥3,579.50<span class="sub-date">在售 130 件 · 差3.1%</span></td>
           <td class="down">-¥0.50<span class="sub-date down">-0.01%</span></td>
-          <td style="font-weight:600;" class="up">+¥1,285.49</td>
-          <td><span class="pct-pill pct-high">+35.91%</span></td>
           <td><span class="tp-pill tp-c">C·打94折</span><span class="sub-date">94折提前出 / 总开关兜底</span></td>
           <td style="font-weight:700;color:#fde68a;">¥4,573.09<span class="sub-date up">距现 +27.76%</span></td>
-          <td title="5.10–7.10去掉最高/最低2天收盘：次高 ¥6,498.00 (06-16) / 次低 ¥3,149.00 (05-22)"><span class="pct-pill pct-high">+34.75%</span><span class="sub-date up">+¥1,244.00</span></td>
-          <td title="5.10–7.10区间收盘中位数 ¥5,114.00 · ×0.94~0.95 = ¥4,807.16 ~ ¥4,858.30"><span class="pct-pill pct-high">+35.01%</span><span class="sub-date up">+¥1,253.23</span></td>
           <td>
             <div class="pos-wrap" title="现价位于 5.10–7.10 最低点~最高点区间的 18.4% 处（中线=50%中位均值）">
               <div class="pos-bar"><div class="pos-mid"></div><div class="pos-dot" style="left:18.4%;background:#f65a59;"></div></div>
@@ -629,16 +625,15 @@
           <td>¥6,600.00<span class="sub-date">06-16</span></td>
           <td>¥2,447.50<span class="sub-date">05-26</span></td>
           <td style="font-weight:600;">¥4,523.75</td>
+          <td><span class="pct-pill pct-high">+35.44%</span><span class="sub-date up">+¥1,183.75</span></td>
           <td style="font-weight:700;color:#7dd3fc;" title="5.10–7.10去掉最高/最低2天收盘：次高 ¥6,040.00 (06-15) / 次低 ¥2,590.00 (05-22)">¥4,315.00<span class="sub-date">去高/低2天</span></td>
+          <td title="5.10–7.10去掉最高/最低2天收盘：次高 ¥6,040.00 (06-15) / 次低 ¥2,590.00 (05-22)"><span class="pct-pill pct-high">+29.19%</span><span class="sub-date up">+¥975.00</span></td>
           <td style="font-weight:700;color:#d8b4fe;" title="5.10–7.10区间收盘中位数 ¥4,377.50 · ×0.94~0.95 = ¥4,114.85 ~ ¥4,158.62">¥4,136.74<span class="sub-date">中位 ¥4,378</span></td>
+          <td title="5.10–7.10区间收盘中位数 ¥4,377.50 · ×0.94~0.95 = ¥4,114.85 ~ ¥4,158.62"><span class="pct-pill pct-high">+23.85%</span><span class="sub-date up">+¥796.74</span></td>
           <td style="font-weight:700;color:#fff;">¥3,340.00<span class="sub-date">在售 246 件 · 差1.8%</span></td>
           <td class="down">-¥10.00<span class="sub-date down">-0.30%</span></td>
-          <td style="font-weight:600;" class="up">+¥1,183.75</td>
-          <td><span class="pct-pill pct-high">+35.44%</span></td>
           <td><span class="tp-pill tp-c">C·打94折</span><span class="sub-date">94折提前出 / 总开关兜底</span></td>
           <td style="font-weight:700;color:#fde68a;">¥4,252.32<span class="sub-date up">距现 +27.31%</span></td>
-          <td title="5.10–7.10去掉最高/最低2天收盘：次高 ¥6,040.00 (06-15) / 次低 ¥2,590.00 (05-22)"><span class="pct-pill pct-high">+29.19%</span><span class="sub-date up">+¥975.00</span></td>
-          <td title="5.10–7.10区间收盘中位数 ¥4,377.50 · ×0.94~0.95 = ¥4,114.85 ~ ¥4,158.62"><span class="pct-pill pct-high">+23.85%</span><span class="sub-date up">+¥796.74</span></td>
           <td>
             <div class="pos-wrap" title="现价位于 5.10–7.10 最低点~最高点区间的 21.5% 处（中线=50%中位均值）">
               <div class="pos-bar"><div class="pos-mid"></div><div class="pos-dot" style="left:21.5%;background:#f65a59;"></div></div>
@@ -664,16 +659,15 @@
           <td>¥5,449.00<span class="sub-date">06-08</span></td>
           <td>¥2,700.00<span class="sub-date">05-25</span></td>
           <td style="font-weight:600;">¥4,074.50</td>
+          <td><span class="pct-pill pct-high">+33.61%</span><span class="sub-date up">+¥1,025.00</span></td>
           <td style="font-weight:700;color:#7dd3fc;" title="5.10–7.10去掉最高/最低2天收盘：次高 ¥5,050.00 (06-06) / 次低 ¥3,176.67 (05-22)">¥4,113.34<span class="sub-date">去高/低2天</span></td>
+          <td title="5.10–7.10去掉最高/最低2天收盘：次高 ¥5,050.00 (06-06) / 次低 ¥3,176.67 (05-22)"><span class="pct-pill pct-high">+34.89%</span><span class="sub-date up">+¥1,063.84</span></td>
           <td style="font-weight:700;color:#d8b4fe;" title="5.10–7.10区间收盘中位数 ¥3,899.75 · ×0.94~0.95 = ¥3,665.76 ~ ¥3,704.76">¥3,685.26<span class="sub-date">中位 ¥3,900</span></td>
+          <td title="5.10–7.10区间收盘中位数 ¥3,899.75 · ×0.94~0.95 = ¥3,665.76 ~ ¥3,704.76"><span class="pct-pill pct-high">+20.85%</span><span class="sub-date up">+¥635.76</span></td>
           <td style="font-weight:700;color:#fff;">¥3,049.50<span class="sub-date">在售 150 件 · 差4.2%</span></td>
           <td class="down">-¥0.50<span class="sub-date down">-0.02%</span></td>
-          <td style="font-weight:600;" class="up">+¥1,025.00</td>
-          <td><span class="pct-pill pct-high">+33.61%</span></td>
           <td><span class="tp-pill tp-c">C·打94折</span><span class="sub-date">94折提前出 / 总开关兜底</span></td>
           <td style="font-weight:700;color:#fde68a;">¥3,830.03<span class="sub-date up">距现 +25.60%</span></td>
-          <td title="5.10–7.10去掉最高/最低2天收盘：次高 ¥5,050.00 (06-06) / 次低 ¥3,176.67 (05-22)"><span class="pct-pill pct-high">+34.89%</span><span class="sub-date up">+¥1,063.84</span></td>
-          <td title="5.10–7.10区间收盘中位数 ¥3,899.75 · ×0.94~0.95 = ¥3,665.76 ~ ¥3,704.76"><span class="pct-pill pct-high">+20.85%</span><span class="sub-date up">+¥635.76</span></td>
           <td>
             <div class="pos-wrap" title="现价位于 5.10–7.10 最低点~最高点区间的 12.7% 处（中线=50%中位均值）">
               <div class="pos-bar"><div class="pos-mid"></div><div class="pos-dot" style="left:12.7%;background:#f65a59;"></div></div>
@@ -699,16 +693,15 @@
           <td>¥17,400.00<span class="sub-date">06-08</span></td>
           <td>¥8,400.00<span class="sub-date">05-26</span></td>
           <td style="font-weight:600;">¥12,900.00</td>
+          <td><span class="pct-pill pct-high">+33.16%</span><span class="sub-date up">+¥3,212.29</span></td>
           <td style="font-weight:700;color:#7dd3fc;" title="5.10–7.10去掉最高/最低2天收盘：次高 ¥16,555.00 (06-17) / 次低 ¥9,999.00 (05-21)">¥13,277.00<span class="sub-date">去高/低2天</span></td>
+          <td title="5.10–7.10去掉最高/最低2天收盘：次高 ¥16,555.00 (06-17) / 次低 ¥9,999.00 (05-21)"><span class="pct-pill pct-high">+37.05%</span><span class="sub-date up">+¥3,589.29</span></td>
           <td style="font-weight:700;color:#d8b4fe;" title="5.10–7.10区间收盘中位数 ¥12,937.50 · ×0.94~0.95 = ¥12,161.25 ~ ¥12,290.62">¥12,225.94<span class="sub-date">中位 ¥12,938</span></td>
+          <td title="5.10–7.10区间收盘中位数 ¥12,937.50 · ×0.94~0.95 = ¥12,161.25 ~ ¥12,290.62"><span class="pct-pill pct-high">+26.20%</span><span class="sub-date up">+¥2,538.23</span></td>
           <td style="font-weight:700;color:#fff;">¥9,687.71<span class="sub-date">在售 133 件 · 差3.9%</span></td>
           <td class="up">+¥187.71<span class="sub-date up">+1.98%</span></td>
-          <td style="font-weight:600;" class="up">+¥3,212.29</td>
-          <td><span class="pct-pill pct-high">+33.16%</span></td>
           <td><span class="tp-pill tp-c">C·打94折</span><span class="sub-date">94折提前出 / 总开关兜底</span></td>
           <td style="font-weight:700;color:#fde68a;">¥12,126.00<span class="sub-date up">距现 +25.17%</span></td>
-          <td title="5.10–7.10去掉最高/最低2天收盘：次高 ¥16,555.00 (06-17) / 次低 ¥9,999.00 (05-21)"><span class="pct-pill pct-high">+37.05%</span><span class="sub-date up">+¥3,589.29</span></td>
-          <td title="5.10–7.10区间收盘中位数 ¥12,937.50 · ×0.94~0.95 = ¥12,161.25 ~ ¥12,290.62"><span class="pct-pill pct-high">+26.20%</span><span class="sub-date up">+¥2,538.23</span></td>
           <td>
             <div class="pos-wrap" title="现价位于 5.10–7.10 最低点~最高点区间的 14.3% 处（中线=50%中位均值）">
               <div class="pos-bar"><div class="pos-mid"></div><div class="pos-dot" style="left:14.3%;background:#f65a59;"></div></div>
@@ -734,16 +727,15 @@
           <td>¥7,165.00<span class="sub-date">06-10</span></td>
           <td>¥2,200.00<span class="sub-date">05-25</span></td>
           <td style="font-weight:600;">¥4,682.50</td>
+          <td><span class="pct-pill pct-high">+32.84%</span><span class="sub-date up">+¥1,157.51</span></td>
           <td style="font-weight:700;color:#7dd3fc;" title="5.10–7.10去掉最高/最低2天收盘：次高 ¥6,643.00 (06-12) / 次低 ¥2,709.00 (05-21)">¥4,676.00<span class="sub-date">去高/低2天</span></td>
+          <td title="5.10–7.10去掉最高/最低2天收盘：次高 ¥6,643.00 (06-12) / 次低 ¥2,709.00 (05-21)"><span class="pct-pill pct-high">+32.65%</span><span class="sub-date up">+¥1,151.01</span></td>
           <td style="font-weight:700;color:#d8b4fe;" title="5.10–7.10区间收盘中位数 ¥4,324.50 · ×0.94~0.95 = ¥4,065.03 ~ ¥4,108.27">¥4,086.65<span class="sub-date">中位 ¥4,324</span></td>
+          <td title="5.10–7.10区间收盘中位数 ¥4,324.50 · ×0.94~0.95 = ¥4,065.03 ~ ¥4,108.27"><span class="pct-pill pct-mid">+15.93%</span><span class="sub-date up">+¥561.66</span></td>
           <td style="font-weight:700;color:#fff;">¥3,524.99<span class="sub-date">在售 210 件 · 差2.1%</span></td>
           <td class="down">-¥4.51<span class="sub-date down">-0.13%</span></td>
-          <td style="font-weight:600;" class="up">+¥1,157.51</td>
-          <td><span class="pct-pill pct-high">+32.84%</span></td>
           <td><span class="tp-pill tp-c">C·打94折</span><span class="sub-date">94折提前出 / 总开关兜底</span></td>
           <td style="font-weight:700;color:#fde68a;">¥4,401.55<span class="sub-date up">距现 +24.87%</span></td>
-          <td title="5.10–7.10去掉最高/最低2天收盘：次高 ¥6,643.00 (06-12) / 次低 ¥2,709.00 (05-21)"><span class="pct-pill pct-high">+32.65%</span><span class="sub-date up">+¥1,151.01</span></td>
-          <td title="5.10–7.10区间收盘中位数 ¥4,324.50 · ×0.94~0.95 = ¥4,065.03 ~ ¥4,108.27"><span class="pct-pill pct-mid">+15.93%</span><span class="sub-date up">+¥561.66</span></td>
           <td>
             <div class="pos-wrap" title="现价位于 5.10–7.10 最低点~最高点区间的 26.7% 处（中线=50%中位均值）">
               <div class="pos-bar"><div class="pos-mid"></div><div class="pos-dot" style="left:26.7%;background:#f65a59;"></div></div>
@@ -769,16 +761,15 @@
           <td>¥16,188.00<span class="sub-date">06-09</span></td>
           <td>¥8,665.99<span class="sub-date">05-26</span></td>
           <td style="font-weight:600;">¥12,427.00</td>
+          <td><span class="pct-pill pct-high">+32.53%</span><span class="sub-date up">+¥3,050.00</span></td>
           <td style="font-weight:700;color:#7dd3fc;" title="5.10–7.10去掉最高/最低2天收盘：次高 ¥15,599.50 (06-09) / 次低 ¥9,700.00 (05-21)">¥12,649.75<span class="sub-date">去高/低2天</span></td>
+          <td title="5.10–7.10去掉最高/最低2天收盘：次高 ¥15,599.50 (06-09) / 次低 ¥9,700.00 (05-21)"><span class="pct-pill pct-high">+34.90%</span><span class="sub-date up">+¥3,272.75</span></td>
           <td style="font-weight:700;color:#d8b4fe;" title="5.10–7.10区间收盘中位数 ¥12,821.75 · ×0.94~0.95 = ¥12,052.44 ~ ¥12,180.66">¥12,116.55<span class="sub-date">中位 ¥12,822</span></td>
+          <td title="5.10–7.10区间收盘中位数 ¥12,821.75 · ×0.94~0.95 = ¥12,052.44 ~ ¥12,180.66"><span class="pct-pill pct-high">+29.22%</span><span class="sub-date up">+¥2,739.55</span></td>
           <td style="font-weight:700;color:#fff;">¥9,377.00<span class="sub-date">在售 152 件 · 差4.4%</span></td>
           <td class="up">+¥277.00<span class="sub-date up">+3.04%</span></td>
-          <td style="font-weight:600;" class="up">+¥3,050.00</td>
-          <td><span class="pct-pill pct-high">+32.53%</span></td>
           <td><span class="tp-pill tp-c">C·打94折</span><span class="sub-date">94折提前出 / 总开关兜底</span></td>
           <td style="font-weight:700;color:#fde68a;">¥11,681.38<span class="sub-date up">距现 +24.57%</span></td>
-          <td title="5.10–7.10去掉最高/最低2天收盘：次高 ¥15,599.50 (06-09) / 次低 ¥9,700.00 (05-21)"><span class="pct-pill pct-high">+34.90%</span><span class="sub-date up">+¥3,272.75</span></td>
-          <td title="5.10–7.10区间收盘中位数 ¥12,821.75 · ×0.94~0.95 = ¥12,052.44 ~ ¥12,180.66"><span class="pct-pill pct-high">+29.22%</span><span class="sub-date up">+¥2,739.55</span></td>
           <td>
             <div class="pos-wrap" title="现价位于 5.10–7.10 最低点~最高点区间的 9.5% 处（中线=50%中位均值）">
               <div class="pos-bar"><div class="pos-mid"></div><div class="pos-dot" style="left:9.5%;background:#f65a59;"></div></div>
@@ -804,16 +795,15 @@
           <td>¥7,500.00<span class="sub-date">06-09</span></td>
           <td>¥2,750.00<span class="sub-date">05-27</span></td>
           <td style="font-weight:600;">¥5,125.00</td>
+          <td><span class="pct-pill pct-high">+32.14%</span><span class="sub-date up">+¥1,246.50</span></td>
           <td style="font-weight:700;color:#7dd3fc;" title="5.10–7.10去掉最高/最低2天收盘：次高 ¥6,844.00 (06-12) / 次低 ¥3,299.99 (05-22)">¥5,071.99<span class="sub-date">去高/低2天</span></td>
+          <td title="5.10–7.10去掉最高/最低2天收盘：次高 ¥6,844.00 (06-12) / 次低 ¥3,299.99 (05-22)"><span class="pct-pill pct-high">+30.77%</span><span class="sub-date up">+¥1,193.49</span></td>
           <td style="font-weight:700;color:#d8b4fe;" title="5.10–7.10区间收盘中位数 ¥4,599.50 · ×0.94~0.95 = ¥4,323.53 ~ ¥4,369.52">¥4,346.53<span class="sub-date">中位 ¥4,600</span></td>
+          <td title="5.10–7.10区间收盘中位数 ¥4,599.50 · ×0.94~0.95 = ¥4,323.53 ~ ¥4,369.52"><span class="pct-pill pct-mid">+12.07%</span><span class="sub-date up">+¥468.03</span></td>
           <td style="font-weight:700;color:#fff;">¥3,878.50<span class="sub-date">在售 118 件 · 差3.8%</span></td>
           <td class="down">-¥0.50<span class="sub-date down">-0.01%</span></td>
-          <td style="font-weight:600;" class="up">+¥1,246.50</td>
-          <td><span class="pct-pill pct-high">+32.14%</span></td>
           <td><span class="tp-pill tp-c">C·打94折</span><span class="sub-date">94折提前出 / 总开关兜底</span></td>
           <td style="font-weight:700;color:#fde68a;">¥4,817.50<span class="sub-date up">距现 +24.21%</span></td>
-          <td title="5.10–7.10去掉最高/最低2天收盘：次高 ¥6,844.00 (06-12) / 次低 ¥3,299.99 (05-22)"><span class="pct-pill pct-high">+30.77%</span><span class="sub-date up">+¥1,193.49</span></td>
-          <td title="5.10–7.10区间收盘中位数 ¥4,599.50 · ×0.94~0.95 = ¥4,323.53 ~ ¥4,369.52"><span class="pct-pill pct-mid">+12.07%</span><span class="sub-date up">+¥468.03</span></td>
           <td>
             <div class="pos-wrap" title="现价位于 5.10–7.10 最低点~最高点区间的 23.8% 处（中线=50%中位均值）">
               <div class="pos-bar"><div class="pos-mid"></div><div class="pos-dot" style="left:23.8%;background:#f65a59;"></div></div>
@@ -839,16 +829,15 @@
           <td>¥7,540.00<span class="sub-date">06-09</span></td>
           <td>¥3,650.00<span class="sub-date">05-26</span></td>
           <td style="font-weight:600;">¥5,595.00</td>
+          <td><span class="pct-pill pct-high">+31.65%</span><span class="sub-date up">+¥1,345.00</span></td>
           <td style="font-weight:700;color:#7dd3fc;" title="5.10–7.10去掉最高/最低2天收盘：次高 ¥7,198.50 (06-07) / 次低 ¥4,200.00 (05-22)">¥5,699.25<span class="sub-date">去高/低2天</span></td>
+          <td title="5.10–7.10去掉最高/最低2天收盘：次高 ¥7,198.50 (06-07) / 次低 ¥4,200.00 (05-22)"><span class="pct-pill pct-high">+34.10%</span><span class="sub-date up">+¥1,449.25</span></td>
           <td style="font-weight:700;color:#d8b4fe;" title="5.10–7.10区间收盘中位数 ¥5,444.50 · ×0.94~0.95 = ¥5,117.83 ~ ¥5,172.27">¥5,145.05<span class="sub-date">中位 ¥5,444</span></td>
+          <td title="5.10–7.10区间收盘中位数 ¥5,444.50 · ×0.94~0.95 = ¥5,117.83 ~ ¥5,172.27"><span class="pct-pill pct-high">+21.06%</span><span class="sub-date up">+¥895.05</span></td>
           <td style="font-weight:700;color:#fff;">¥4,250.00<span class="sub-date">在售 141 件 · 差3.5%</span></td>
           <td class="muted">¥0.00<span class="sub-date muted">0.00%</span></td>
-          <td style="font-weight:600;" class="up">+¥1,345.00</td>
-          <td><span class="pct-pill pct-high">+31.65%</span></td>
           <td><span class="tp-pill tp-c">C·打94折</span><span class="sub-date">94折提前出 / 总开关兜底</span></td>
           <td style="font-weight:700;color:#fde68a;">¥5,259.30<span class="sub-date up">距现 +23.75%</span></td>
-          <td title="5.10–7.10去掉最高/最低2天收盘：次高 ¥7,198.50 (06-07) / 次低 ¥4,200.00 (05-22)"><span class="pct-pill pct-high">+34.10%</span><span class="sub-date up">+¥1,449.25</span></td>
-          <td title="5.10–7.10区间收盘中位数 ¥5,444.50 · ×0.94~0.95 = ¥5,117.83 ~ ¥5,172.27"><span class="pct-pill pct-high">+21.06%</span><span class="sub-date up">+¥895.05</span></td>
           <td>
             <div class="pos-wrap" title="现价位于 5.10–7.10 最低点~最高点区间的 15.4% 处（中线=50%中位均值）">
               <div class="pos-bar"><div class="pos-mid"></div><div class="pos-dot" style="left:15.4%;background:#f65a59;"></div></div>
@@ -874,16 +863,15 @@
           <td>¥7,659.00<span class="sub-date">06-09</span></td>
           <td>¥2,650.00<span class="sub-date">05-25</span></td>
           <td style="font-weight:600;">¥5,154.50</td>
+          <td><span class="pct-pill pct-high">+31.49%</span><span class="sub-date up">+¥1,234.50</span></td>
           <td style="font-weight:700;color:#7dd3fc;" title="5.10–7.10去掉最高/最低2天收盘：次高 ¥7,150.00 (06-07) / 次低 ¥3,088.00 (05-24)">¥5,119.00<span class="sub-date">去高/低2天</span></td>
+          <td title="5.10–7.10去掉最高/最低2天收盘：次高 ¥7,150.00 (06-07) / 次低 ¥3,088.00 (05-24)"><span class="pct-pill pct-high">+30.59%</span><span class="sub-date up">+¥1,199.00</span></td>
           <td style="font-weight:700;color:#d8b4fe;" title="5.10–7.10区间收盘中位数 ¥5,024.75 · ×0.94~0.95 = ¥4,723.26 ~ ¥4,773.51">¥4,748.39<span class="sub-date">中位 ¥5,025</span></td>
+          <td title="5.10–7.10区间收盘中位数 ¥5,024.75 · ×0.94~0.95 = ¥4,723.26 ~ ¥4,773.51"><span class="pct-pill pct-high">+21.13%</span><span class="sub-date up">+¥828.39</span></td>
           <td style="font-weight:700;color:#fff;">¥3,920.00<span class="sub-date">在售 285 件 · 差1.5%</span></td>
           <td class="down">-¥24.99<span class="sub-date down">-0.63%</span></td>
-          <td style="font-weight:600;" class="up">+¥1,234.50</td>
-          <td><span class="pct-pill pct-high">+31.49%</span></td>
           <td><span class="tp-pill tp-c">C·打94折</span><span class="sub-date">94折提前出 / 总开关兜底</span></td>
           <td style="font-weight:700;color:#fde68a;">¥4,845.23<span class="sub-date up">距现 +23.60%</span></td>
-          <td title="5.10–7.10去掉最高/最低2天收盘：次高 ¥7,150.00 (06-07) / 次低 ¥3,088.00 (05-24)"><span class="pct-pill pct-high">+30.59%</span><span class="sub-date up">+¥1,199.00</span></td>
-          <td title="5.10–7.10区间收盘中位数 ¥5,024.75 · ×0.94~0.95 = ¥4,723.26 ~ ¥4,773.51"><span class="pct-pill pct-high">+21.13%</span><span class="sub-date up">+¥828.39</span></td>
           <td>
             <div class="pos-wrap" title="现价位于 5.10–7.10 最低点~最高点区间的 25.4% 处（中线=50%中位均值）">
               <div class="pos-bar"><div class="pos-mid"></div><div class="pos-dot" style="left:25.4%;background:#f65a59;"></div></div>
@@ -909,16 +897,15 @@
           <td>¥6,997.50<span class="sub-date">06-09</span></td>
           <td>¥3,285.82<span class="sub-date">05-26</span></td>
           <td style="font-weight:600;">¥5,141.66</td>
+          <td><span class="pct-pill pct-high">+31.16%</span><span class="sub-date up">+¥1,221.66</span></td>
           <td style="font-weight:700;color:#7dd3fc;" title="5.10–7.10去掉最高/最低2天收盘：次高 ¥6,600.00 (06-09) / 次低 ¥3,849.00 (05-24)">¥5,224.50<span class="sub-date">去高/低2天</span></td>
+          <td title="5.10–7.10去掉最高/最低2天收盘：次高 ¥6,600.00 (06-09) / 次低 ¥3,849.00 (05-24)"><span class="pct-pill pct-high">+33.28%</span><span class="sub-date up">+¥1,304.50</span></td>
           <td style="font-weight:700;color:#d8b4fe;" title="5.10–7.10区间收盘中位数 ¥5,060.00 · ×0.94~0.95 = ¥4,756.40 ~ ¥4,807.00">¥4,781.70<span class="sub-date">中位 ¥5,060</span></td>
+          <td title="5.10–7.10区间收盘中位数 ¥5,060.00 · ×0.94~0.95 = ¥4,756.40 ~ ¥4,807.00"><span class="pct-pill pct-high">+21.98%</span><span class="sub-date up">+¥861.70</span></td>
           <td style="font-weight:700;color:#fff;">¥3,920.00<span class="sub-date">在售 153 件 · 差2.3%</span></td>
           <td class="muted">¥0.00<span class="sub-date muted">0.00%</span></td>
-          <td style="font-weight:600;" class="up">+¥1,221.66</td>
-          <td><span class="pct-pill pct-high">+31.16%</span></td>
           <td><span class="tp-pill tp-c">C·打94折</span><span class="sub-date">94折提前出 / 总开关兜底</span></td>
           <td style="font-weight:700;color:#fde68a;">¥4,833.16<span class="sub-date up">距现 +23.29%</span></td>
-          <td title="5.10–7.10去掉最高/最低2天收盘：次高 ¥6,600.00 (06-09) / 次低 ¥3,849.00 (05-24)"><span class="pct-pill pct-high">+33.28%</span><span class="sub-date up">+¥1,304.50</span></td>
-          <td title="5.10–7.10区间收盘中位数 ¥5,060.00 · ×0.94~0.95 = ¥4,756.40 ~ ¥4,807.00"><span class="pct-pill pct-high">+21.98%</span><span class="sub-date up">+¥861.70</span></td>
           <td>
             <div class="pos-wrap" title="现价位于 5.10–7.10 最低点~最高点区间的 17.1% 处（中线=50%中位均值）">
               <div class="pos-bar"><div class="pos-mid"></div><div class="pos-dot" style="left:17.1%;background:#f65a59;"></div></div>
@@ -944,16 +931,15 @@
           <td>¥29,860.00<span class="sub-date">06-06</span></td>
           <td>¥16,790.00<span class="sub-date">05-25</span></td>
           <td style="font-weight:600;">¥23,325.00</td>
+          <td><span class="pct-pill pct-high">+29.59%</span><span class="sub-date up">+¥5,325.50</span></td>
           <td style="font-weight:700;color:#7dd3fc;" title="5.10–7.10去掉最高/最低2天收盘：次高 ¥28,888.00 (06-05) / 次低 ¥18,400.00 (05-22)">¥23,644.00<span class="sub-date">去高/低2天</span></td>
+          <td title="5.10–7.10去掉最高/最低2天收盘：次高 ¥28,888.00 (06-05) / 次低 ¥18,400.00 (05-22)"><span class="pct-pill pct-high">+31.36%</span><span class="sub-date up">+¥5,644.50</span></td>
           <td style="font-weight:700;color:#d8b4fe;" title="5.10–7.10区间收盘中位数 ¥23,999.75 · ×0.94~0.95 = ¥22,559.76 ~ ¥22,799.76">¥22,679.76<span class="sub-date">中位 ¥24,000</span></td>
+          <td title="5.10–7.10区间收盘中位数 ¥23,999.75 · ×0.94~0.95 = ¥22,559.76 ~ ¥22,799.76"><span class="pct-pill pct-high">+26.00%</span><span class="sub-date up">+¥4,680.26</span></td>
           <td style="font-weight:700;color:#fff;">¥17,999.50<span class="sub-date">在售 180 件</span></td>
           <td class="muted">¥0.00<span class="sub-date muted">0.00%</span></td>
-          <td style="font-weight:600;" class="up">+¥5,325.50</td>
-          <td><span class="pct-pill pct-high">+29.59%</span></td>
           <td><span class="tp-pill tp-c">C·打94折</span><span class="sub-date">94折提前出 / 总开关兜底</span></td>
           <td style="font-weight:700;color:#fde68a;">¥21,925.50<span class="sub-date up">距现 +21.81%</span></td>
-          <td title="5.10–7.10去掉最高/最低2天收盘：次高 ¥28,888.00 (06-05) / 次低 ¥18,400.00 (05-22)"><span class="pct-pill pct-high">+31.36%</span><span class="sub-date up">+¥5,644.50</span></td>
-          <td title="5.10–7.10区间收盘中位数 ¥23,999.75 · ×0.94~0.95 = ¥22,559.76 ~ ¥22,799.76"><span class="pct-pill pct-high">+26.00%</span><span class="sub-date up">+¥4,680.26</span></td>
           <td>
             <div class="pos-wrap" title="现价位于 5.10–7.10 最低点~最高点区间的 9.3% 处（中线=50%中位均值）">
               <div class="pos-bar"><div class="pos-mid"></div><div class="pos-dot" style="left:9.3%;background:#f65a59;"></div></div>
@@ -979,16 +965,15 @@
           <td>¥9,950.00<span class="sub-date">06-09</span></td>
           <td>¥5,599.50<span class="sub-date">05-26</span></td>
           <td style="font-weight:600;">¥7,774.75</td>
+          <td><span class="pct-pill pct-high">+29.34%</span><span class="sub-date up">+¥1,763.75</span></td>
           <td style="font-weight:700;color:#7dd3fc;" title="5.10–7.10去掉最高/最低2天收盘：次高 ¥9,399.00 (06-09) / 次低 ¥6,060.50 (05-22)">¥7,729.75<span class="sub-date">去高/低2天</span></td>
+          <td title="5.10–7.10去掉最高/最低2天收盘：次高 ¥9,399.00 (06-09) / 次低 ¥6,060.50 (05-22)"><span class="pct-pill pct-high">+28.59%</span><span class="sub-date up">+¥1,718.75</span></td>
           <td style="font-weight:700;color:#d8b4fe;" title="5.10–7.10区间收盘中位数 ¥7,204.99 · ×0.94~0.95 = ¥6,772.69 ~ ¥6,844.74">¥6,808.72<span class="sub-date">中位 ¥7,205</span></td>
+          <td title="5.10–7.10区间收盘中位数 ¥7,204.99 · ×0.94~0.95 = ¥6,772.69 ~ ¥6,844.74"><span class="pct-pill pct-mid">+13.27%</span><span class="sub-date up">+¥797.72</span></td>
           <td style="font-weight:700;color:#fff;">¥6,011.00<span class="sub-date">在售 141 件 · 差3.7%</span></td>
           <td class="up">+¥11.00<span class="sub-date up">+0.18%</span></td>
-          <td style="font-weight:600;" class="up">+¥1,763.75</td>
-          <td><span class="pct-pill pct-high">+29.34%</span></td>
           <td><span class="tp-pill tp-c">C·打94折</span><span class="sub-date">94折提前出 / 总开关兜底</span></td>
           <td style="font-weight:700;color:#fde68a;">¥7,308.26<span class="sub-date up">距现 +21.58%</span></td>
-          <td title="5.10–7.10去掉最高/最低2天收盘：次高 ¥9,399.00 (06-09) / 次低 ¥6,060.50 (05-22)"><span class="pct-pill pct-high">+28.59%</span><span class="sub-date up">+¥1,718.75</span></td>
-          <td title="5.10–7.10区间收盘中位数 ¥7,204.99 · ×0.94~0.95 = ¥6,772.69 ~ ¥6,844.74"><span class="pct-pill pct-mid">+13.27%</span><span class="sub-date up">+¥797.72</span></td>
           <td>
             <div class="pos-wrap" title="现价位于 5.10–7.10 最低点~最高点区间的 9.5% 处（中线=50%中位均值）">
               <div class="pos-bar"><div class="pos-mid"></div><div class="pos-dot" style="left:9.5%;background:#f65a59;"></div></div>
@@ -1014,16 +999,15 @@
           <td>¥15,800.00<span class="sub-date">06-09</span></td>
           <td>¥7,089.00<span class="sub-date">05-25</span></td>
           <td style="font-weight:600;">¥11,444.50</td>
+          <td><span class="pct-pill pct-high">+29.17%</span><span class="sub-date up">+¥2,584.50</span></td>
           <td style="font-weight:700;color:#7dd3fc;" title="5.10–7.10去掉最高/最低2天收盘：次高 ¥14,397.00 (06-07) / 次低 ¥8,299.00 (05-22)">¥11,348.00<span class="sub-date">去高/低2天</span></td>
+          <td title="5.10–7.10去掉最高/最低2天收盘：次高 ¥14,397.00 (06-07) / 次低 ¥8,299.00 (05-22)"><span class="pct-pill pct-high">+28.08%</span><span class="sub-date up">+¥2,488.00</span></td>
           <td style="font-weight:700;color:#d8b4fe;" title="5.10–7.10区间收盘中位数 ¥10,998.75 · ×0.94~0.95 = ¥10,338.82 ~ ¥10,448.81">¥10,393.82<span class="sub-date">中位 ¥10,999</span></td>
+          <td title="5.10–7.10区间收盘中位数 ¥10,998.75 · ×0.94~0.95 = ¥10,338.82 ~ ¥10,448.81"><span class="pct-pill pct-mid">+17.31%</span><span class="sub-date up">+¥1,533.82</span></td>
           <td style="font-weight:700;color:#fff;">¥8,860.00<span class="sub-date">在售 216 件 · 差1.2%</span></td>
           <td class="muted">¥0.00<span class="sub-date muted">0.00%</span></td>
-          <td style="font-weight:600;" class="up">+¥2,584.50</td>
-          <td><span class="pct-pill pct-high">+29.17%</span></td>
           <td><span class="tp-pill tp-c">C·打94折</span><span class="sub-date">94折提前出 / 总开关兜底</span></td>
           <td style="font-weight:700;color:#fde68a;">¥10,757.83<span class="sub-date up">距现 +21.42%</span></td>
-          <td title="5.10–7.10去掉最高/最低2天收盘：次高 ¥14,397.00 (06-07) / 次低 ¥8,299.00 (05-22)"><span class="pct-pill pct-high">+28.08%</span><span class="sub-date up">+¥2,488.00</span></td>
-          <td title="5.10–7.10区间收盘中位数 ¥10,998.75 · ×0.94~0.95 = ¥10,338.82 ~ ¥10,448.81"><span class="pct-pill pct-mid">+17.31%</span><span class="sub-date up">+¥1,533.82</span></td>
           <td>
             <div class="pos-wrap" title="现价位于 5.10–7.10 最低点~最高点区间的 20.3% 处（中线=50%中位均值）">
               <div class="pos-bar"><div class="pos-mid"></div><div class="pos-dot" style="left:20.3%;background:#f65a59;"></div></div>
@@ -1049,16 +1033,15 @@
           <td>¥6,978.00<span class="sub-date">06-08</span></td>
           <td>¥3,300.00<span class="sub-date">05-26</span></td>
           <td style="font-weight:600;">¥5,139.00</td>
+          <td><span class="pct-pill pct-high">+27.68%</span><span class="sub-date up">+¥1,114.00</span></td>
           <td style="font-weight:700;color:#7dd3fc;" title="5.10–7.10去掉最高/最低2天收盘：次高 ¥6,680.00 (06-17) / 次低 ¥4,099.00 (05-24)">¥5,389.50<span class="sub-date">去高/低2天</span></td>
+          <td title="5.10–7.10去掉最高/最低2天收盘：次高 ¥6,680.00 (06-17) / 次低 ¥4,099.00 (05-24)"><span class="pct-pill pct-high">+33.90%</span><span class="sub-date up">+¥1,364.50</span></td>
           <td style="font-weight:700;color:#d8b4fe;" title="5.10–7.10区间收盘中位数 ¥5,199.25 · ×0.94~0.95 = ¥4,887.30 ~ ¥4,939.29">¥4,913.29<span class="sub-date">中位 ¥5,199</span></td>
+          <td title="5.10–7.10区间收盘中位数 ¥5,199.25 · ×0.94~0.95 = ¥4,887.30 ~ ¥4,939.29"><span class="pct-pill pct-high">+22.07%</span><span class="sub-date up">+¥888.29</span></td>
           <td style="font-weight:700;color:#fff;">¥4,025.00<span class="sub-date">在售 131 件 · 差4.8%</span></td>
           <td class="muted">¥0.00<span class="sub-date muted">0.00%</span></td>
-          <td style="font-weight:600;" class="up">+¥1,114.00</td>
-          <td><span class="pct-pill pct-high">+27.68%</span></td>
           <td><span class="tp-pill tp-c">C·打94折</span><span class="sub-date">94折提前出 / 总开关兜底</span></td>
           <td style="font-weight:700;color:#fde68a;">¥4,830.66<span class="sub-date up">距现 +20.02%</span></td>
-          <td title="5.10–7.10去掉最高/最低2天收盘：次高 ¥6,680.00 (06-17) / 次低 ¥4,099.00 (05-24)"><span class="pct-pill pct-high">+33.90%</span><span class="sub-date up">+¥1,364.50</span></td>
-          <td title="5.10–7.10区间收盘中位数 ¥5,199.25 · ×0.94~0.95 = ¥4,887.30 ~ ¥4,939.29"><span class="pct-pill pct-high">+22.07%</span><span class="sub-date up">+¥888.29</span></td>
           <td>
             <div class="pos-wrap" title="现价位于 5.10–7.10 最低点~最高点区间的 19.7% 处（中线=50%中位均值）">
               <div class="pos-bar"><div class="pos-mid"></div><div class="pos-dot" style="left:19.7%;background:#f65a59;"></div></div>
@@ -1084,16 +1067,15 @@
           <td>¥15,000.00<span class="sub-date">06-06</span></td>
           <td>¥7,666.00<span class="sub-date">05-27</span></td>
           <td style="font-weight:600;">¥11,333.00</td>
+          <td><span class="pct-pill pct-high">+25.94%</span><span class="sub-date up">+¥2,334.50</span></td>
           <td style="font-weight:700;color:#7dd3fc;" title="5.10–7.10去掉最高/最低2天收盘：次高 ¥14,400.00 (06-08) / 次低 ¥9,349.00 (05-27)">¥11,874.50<span class="sub-date">去高/低2天</span></td>
+          <td title="5.10–7.10去掉最高/最低2天收盘：次高 ¥14,400.00 (06-08) / 次低 ¥9,349.00 (05-27)"><span class="pct-pill pct-high">+31.96%</span><span class="sub-date up">+¥2,876.00</span></td>
           <td style="font-weight:700;color:#d8b4fe;" title="5.10–7.10区间收盘中位数 ¥11,299.50 · ×0.94~0.95 = ¥10,621.53 ~ ¥10,734.52">¥10,678.03<span class="sub-date">中位 ¥11,300</span></td>
+          <td title="5.10–7.10区间收盘中位数 ¥11,299.50 · ×0.94~0.95 = ¥10,621.53 ~ ¥10,734.52"><span class="pct-pill pct-mid">+18.66%</span><span class="sub-date up">+¥1,679.53</span></td>
           <td style="font-weight:700;color:#fff;">¥8,998.50<span class="sub-date">在售 151 件 · 差3.9%</span></td>
           <td class="down">-¥1.50<span class="sub-date down">-0.02%</span></td>
-          <td style="font-weight:600;" class="up">+¥2,334.50</td>
-          <td><span class="pct-pill pct-high">+25.94%</span></td>
           <td><span class="tp-pill tp-c">C·打94折</span><span class="sub-date">94折提前出 / 总开关兜底</span></td>
           <td style="font-weight:700;color:#fde68a;">¥10,653.02<span class="sub-date up">距现 +18.39%</span></td>
-          <td title="5.10–7.10去掉最高/最低2天收盘：次高 ¥14,400.00 (06-08) / 次低 ¥9,349.00 (05-27)"><span class="pct-pill pct-high">+31.96%</span><span class="sub-date up">+¥2,876.00</span></td>
-          <td title="5.10–7.10区间收盘中位数 ¥11,299.50 · ×0.94~0.95 = ¥10,621.53 ~ ¥10,734.52"><span class="pct-pill pct-mid">+18.66%</span><span class="sub-date up">+¥1,679.53</span></td>
           <td>
             <div class="pos-wrap" title="现价位于 5.10–7.10 最低点~最高点区间的 18.2% 处（中线=50%中位均值）">
               <div class="pos-bar"><div class="pos-mid"></div><div class="pos-dot" style="left:18.2%;background:#f65a59;"></div></div>
@@ -1119,16 +1101,15 @@
           <td>¥14,450.00<span class="sub-date">06-09</span></td>
           <td>¥6,700.00<span class="sub-date">05-25</span></td>
           <td style="font-weight:600;">¥10,575.00</td>
+          <td><span class="pct-pill pct-high">+24.48%</span><span class="sub-date up">+¥2,080.00</span></td>
           <td style="font-weight:700;color:#7dd3fc;" title="5.10–7.10去掉最高/最低2天收盘：次高 ¥13,700.00 (06-16) / 次低 ¥7,885.50 (05-22)">¥10,792.75<span class="sub-date">去高/低2天</span></td>
+          <td title="5.10–7.10去掉最高/最低2天收盘：次高 ¥13,700.00 (06-16) / 次低 ¥7,885.50 (05-22)"><span class="pct-pill pct-high">+27.05%</span><span class="sub-date up">+¥2,297.75</span></td>
           <td style="font-weight:700;color:#d8b4fe;" title="5.10–7.10区间收盘中位数 ¥10,819.75 · ×0.94~0.95 = ¥10,170.56 ~ ¥10,278.76">¥10,224.66<span class="sub-date">中位 ¥10,820</span></td>
+          <td title="5.10–7.10区间收盘中位数 ¥10,819.75 · ×0.94~0.95 = ¥10,170.56 ~ ¥10,278.76"><span class="pct-pill pct-high">+20.36%</span><span class="sub-date up">+¥1,729.66</span></td>
           <td style="font-weight:700;color:#fff;">¥8,495.00<span class="sub-date">在售 301 件 · 差2.2%</span></td>
           <td class="up">+¥95.00<span class="sub-date up">+1.13%</span></td>
-          <td style="font-weight:600;" class="up">+¥2,080.00</td>
-          <td><span class="pct-pill pct-high">+24.48%</span></td>
           <td><span class="tp-pill tp-c">C·打94折</span><span class="sub-date">94折提前出 / 总开关兜底</span></td>
           <td style="font-weight:700;color:#fde68a;">¥9,940.50<span class="sub-date up">距现 +17.02%</span></td>
-          <td title="5.10–7.10去掉最高/最低2天收盘：次高 ¥13,700.00 (06-16) / 次低 ¥7,885.50 (05-22)"><span class="pct-pill pct-high">+27.05%</span><span class="sub-date up">+¥2,297.75</span></td>
-          <td title="5.10–7.10区间收盘中位数 ¥10,819.75 · ×0.94~0.95 = ¥10,170.56 ~ ¥10,278.76"><span class="pct-pill pct-high">+20.36%</span><span class="sub-date up">+¥1,729.66</span></td>
           <td>
             <div class="pos-wrap" title="现价位于 5.10–7.10 最低点~最高点区间的 23.2% 处（中线=50%中位均值）">
               <div class="pos-bar"><div class="pos-mid"></div><div class="pos-dot" style="left:23.2%;background:#f65a59;"></div></div>
@@ -1154,16 +1135,15 @@
           <td>¥18,488.00<span class="sub-date">06-09</span></td>
           <td>¥9,100.00<span class="sub-date">05-25</span></td>
           <td style="font-weight:600;">¥13,794.00</td>
+          <td><span class="pct-pill pct-high">+24.40%</span><span class="sub-date up">+¥2,706.00</span></td>
           <td style="font-weight:700;color:#7dd3fc;" title="5.10–7.10去掉最高/最低2天收盘：次高 ¥17,400.00 (06-05) / 次低 ¥9,999.48 (05-24)">¥13,699.74<span class="sub-date">去高/低2天</span></td>
+          <td title="5.10–7.10去掉最高/最低2天收盘：次高 ¥17,400.00 (06-05) / 次低 ¥9,999.48 (05-24)"><span class="pct-pill pct-high">+23.55%</span><span class="sub-date up">+¥2,611.74</span></td>
           <td style="font-weight:700;color:#d8b4fe;" title="5.10–7.10区间收盘中位数 ¥14,943.74 · ×0.94~0.95 = ¥14,047.12 ~ ¥14,196.55">¥14,121.83<span class="sub-date">中位 ¥14,944</span></td>
+          <td title="5.10–7.10区间收盘中位数 ¥14,943.74 · ×0.94~0.95 = ¥14,047.12 ~ ¥14,196.55"><span class="pct-pill pct-high">+27.36%</span><span class="sub-date up">+¥3,033.83</span></td>
           <td style="font-weight:700;color:#fff;">¥11,088.00<span class="sub-date">在售 176 件</span></td>
           <td class="muted">¥0.00<span class="sub-date muted">0.00%</span></td>
-          <td style="font-weight:600;" class="up">+¥2,706.00</td>
-          <td><span class="pct-pill pct-high">+24.40%</span></td>
           <td><span class="tp-pill tp-c">C·打94折</span><span class="sub-date">94折提前出 / 总开关兜底</span></td>
           <td style="font-weight:700;color:#fde68a;">¥12,966.36<span class="sub-date up">距现 +16.94%</span></td>
-          <td title="5.10–7.10去掉最高/最低2天收盘：次高 ¥17,400.00 (06-05) / 次低 ¥9,999.48 (05-24)"><span class="pct-pill pct-high">+23.55%</span><span class="sub-date up">+¥2,611.74</span></td>
-          <td title="5.10–7.10区间收盘中位数 ¥14,943.74 · ×0.94~0.95 = ¥14,047.12 ~ ¥14,196.55"><span class="pct-pill pct-high">+27.36%</span><span class="sub-date up">+¥3,033.83</span></td>
           <td>
             <div class="pos-wrap" title="现价位于 5.10–7.10 最低点~最高点区间的 21.2% 处（中线=50%中位均值）">
               <div class="pos-bar"><div class="pos-mid"></div><div class="pos-dot" style="left:21.2%;background:#f65a59;"></div></div>
@@ -1189,16 +1169,15 @@
           <td>¥6,488.00<span class="sub-date">06-16</span></td>
           <td>¥2,694.00<span class="sub-date">05-25</span></td>
           <td style="font-weight:600;">¥4,591.00</td>
+          <td><span class="pct-pill pct-high">+24.11%</span><span class="sub-date up">+¥892.00</span></td>
           <td style="font-weight:700;color:#7dd3fc;" title="5.10–7.10去掉最高/最低2天收盘：次高 ¥5,890.00 (06-12) / 次低 ¥3,199.50 (05-21)">¥4,544.75<span class="sub-date">去高/低2天</span></td>
+          <td title="5.10–7.10去掉最高/最低2天收盘：次高 ¥5,890.00 (06-12) / 次低 ¥3,199.50 (05-21)"><span class="pct-pill pct-high">+22.86%</span><span class="sub-date up">+¥845.75</span></td>
           <td style="font-weight:700;color:#d8b4fe;" title="5.10–7.10区间收盘中位数 ¥4,311.25 · ×0.94~0.95 = ¥4,052.57 ~ ¥4,095.69">¥4,074.13<span class="sub-date">中位 ¥4,311</span></td>
+          <td title="5.10–7.10区间收盘中位数 ¥4,311.25 · ×0.94~0.95 = ¥4,052.57 ~ ¥4,095.69"><span class="pct-pill pct-mid">+10.14%</span><span class="sub-date up">+¥375.13</span></td>
           <td style="font-weight:700;color:#fff;">¥3,699.00<span class="sub-date">在售 205 件 · 差3.8%</span></td>
           <td class="down">-¥41.00<span class="sub-date down">-1.10%</span></td>
-          <td style="font-weight:600;" class="up">+¥892.00</td>
-          <td><span class="pct-pill pct-high">+24.11%</span></td>
           <td><span class="tp-pill tp-c">C·打94折</span><span class="sub-date">94折提前出 / 总开关兜底</span></td>
           <td style="font-weight:700;color:#fde68a;">¥4,315.54<span class="sub-date up">距现 +16.67%</span></td>
-          <td title="5.10–7.10去掉最高/最低2天收盘：次高 ¥5,890.00 (06-12) / 次低 ¥3,199.50 (05-21)"><span class="pct-pill pct-high">+22.86%</span><span class="sub-date up">+¥845.75</span></td>
-          <td title="5.10–7.10区间收盘中位数 ¥4,311.25 · ×0.94~0.95 = ¥4,052.57 ~ ¥4,095.69"><span class="pct-pill pct-mid">+10.14%</span><span class="sub-date up">+¥375.13</span></td>
           <td>
             <div class="pos-wrap" title="现价位于 5.10–7.10 最低点~最高点区间的 26.5% 处（中线=50%中位均值）">
               <div class="pos-bar"><div class="pos-mid"></div><div class="pos-dot" style="left:26.5%;background:#f65a59;"></div></div>
@@ -1224,16 +1203,15 @@
           <td>¥37,899.00<span class="sub-date">06-09</span></td>
           <td>¥22,999.50<span class="sub-date">05-25</span></td>
           <td style="font-weight:600;">¥30,449.25</td>
+          <td><span class="pct-pill pct-high">+22.95%</span><span class="sub-date up">+¥5,683.25</span></td>
           <td style="font-weight:700;color:#7dd3fc;" title="5.10–7.10去掉最高/最低2天收盘：次高 ¥37,500.00 (06-09) / 次低 ¥25,154.50 (05-22)">¥31,327.25<span class="sub-date">去高/低2天</span></td>
+          <td title="5.10–7.10去掉最高/最低2天收盘：次高 ¥37,500.00 (06-09) / 次低 ¥25,154.50 (05-22)"><span class="pct-pill pct-high">+26.49%</span><span class="sub-date up">+¥6,561.25</span></td>
           <td style="font-weight:700;color:#d8b4fe;" title="5.10–7.10区间收盘中位数 ¥33,854.75 · ×0.94~0.95 = ¥31,823.46 ~ ¥32,162.01">¥31,992.74<span class="sub-date">中位 ¥33,855</span></td>
+          <td title="5.10–7.10区间收盘中位数 ¥33,854.75 · ×0.94~0.95 = ¥31,823.46 ~ ¥32,162.01"><span class="pct-pill pct-high">+29.18%</span><span class="sub-date up">+¥7,226.74</span></td>
           <td style="font-weight:700;color:#fff;">¥24,766.00<span class="sub-date">在售 462 件</span></td>
           <td class="down">-¥232.00<span class="sub-date down">-0.93%</span></td>
-          <td style="font-weight:600;" class="up">+¥5,683.25</td>
-          <td><span class="pct-pill pct-high">+22.95%</span></td>
           <td><span class="tp-pill tp-c">C·打94折</span><span class="sub-date">94折提前出 / 总开关兜底</span></td>
           <td style="font-weight:700;color:#fde68a;">¥28,622.30<span class="sub-date up">距现 +15.57%</span></td>
-          <td title="5.10–7.10去掉最高/最低2天收盘：次高 ¥37,500.00 (06-09) / 次低 ¥25,154.50 (05-22)"><span class="pct-pill pct-high">+26.49%</span><span class="sub-date up">+¥6,561.25</span></td>
-          <td title="5.10–7.10区间收盘中位数 ¥33,854.75 · ×0.94~0.95 = ¥31,823.46 ~ ¥32,162.01"><span class="pct-pill pct-high">+29.18%</span><span class="sub-date up">+¥7,226.74</span></td>
           <td>
             <div class="pos-wrap" title="现价位于 5.10–7.10 最低点~最高点区间的 11.9% 处（中线=50%中位均值）">
               <div class="pos-bar"><div class="pos-mid"></div><div class="pos-dot" style="left:11.9%;background:#f65a59;"></div></div>
@@ -1259,16 +1237,15 @@
           <td>¥6,690.00<span class="sub-date">06-09</span></td>
           <td>¥2,750.00<span class="sub-date">05-26</span></td>
           <td style="font-weight:600;">¥4,720.00</td>
+          <td><span class="pct-pill pct-high">+22.30%</span><span class="sub-date up">+¥860.50</span></td>
           <td style="font-weight:700;color:#7dd3fc;" title="5.10–7.10去掉最高/最低2天收盘：次高 ¥6,199.00 (06-06) / 次低 ¥3,130.00 (05-22)">¥4,664.50<span class="sub-date">去高/低2天</span></td>
+          <td title="5.10–7.10去掉最高/最低2天收盘：次高 ¥6,199.00 (06-06) / 次低 ¥3,130.00 (05-22)"><span class="pct-pill pct-high">+20.86%</span><span class="sub-date up">+¥805.00</span></td>
           <td style="font-weight:700;color:#d8b4fe;" title="5.10–7.10区间收盘中位数 ¥4,241.00 · ×0.94~0.95 = ¥3,986.54 ~ ¥4,028.95">¥4,007.74<span class="sub-date">中位 ¥4,241</span></td>
+          <td title="5.10–7.10区间收盘中位数 ¥4,241.00 · ×0.94~0.95 = ¥3,986.54 ~ ¥4,028.95"><span class="pct-pill pct-low">+3.84%</span><span class="sub-date up">+¥148.24</span></td>
           <td style="font-weight:700;color:#fff;">¥3,859.50<span class="sub-date">在售 265 件 · 差2.3%</span></td>
           <td class="down">-¥0.50<span class="sub-date down">-0.01%</span></td>
-          <td style="font-weight:600;" class="up">+¥860.50</td>
-          <td><span class="pct-pill pct-high">+22.30%</span></td>
           <td><span class="tp-pill tp-c">C·打94折</span><span class="sub-date">94折提前出 / 总开关兜底</span></td>
           <td style="font-weight:700;color:#fde68a;">¥4,436.80<span class="sub-date up">距现 +14.96%</span></td>
-          <td title="5.10–7.10去掉最高/最低2天收盘：次高 ¥6,199.00 (06-06) / 次低 ¥3,130.00 (05-22)"><span class="pct-pill pct-high">+20.86%</span><span class="sub-date up">+¥805.00</span></td>
-          <td title="5.10–7.10区间收盘中位数 ¥4,241.00 · ×0.94~0.95 = ¥3,986.54 ~ ¥4,028.95"><span class="pct-pill pct-low">+3.84%</span><span class="sub-date up">+¥148.24</span></td>
           <td>
             <div class="pos-wrap" title="现价位于 5.10–7.10 最低点~最高点区间的 28.2% 处（中线=50%中位均值）">
               <div class="pos-bar"><div class="pos-mid"></div><div class="pos-dot" style="left:28.2%;background:#f65a59;"></div></div>
@@ -1294,16 +1271,15 @@
           <td>¥15,785.00<span class="sub-date">06-09</span></td>
           <td>¥6,777.00<span class="sub-date">05-25</span></td>
           <td style="font-weight:600;">¥11,281.00</td>
+          <td><span class="pct-pill pct-high">+21.32%</span><span class="sub-date up">+¥1,982.50</span></td>
           <td style="font-weight:700;color:#7dd3fc;" title="5.10–7.10去掉最高/最低2天收盘：次高 ¥14,496.90 (06-06) / 次低 ¥7,888.00 (05-24)">¥11,192.45<span class="sub-date">去高/低2天</span></td>
+          <td title="5.10–7.10去掉最高/最低2天收盘：次高 ¥14,496.90 (06-06) / 次低 ¥7,888.00 (05-24)"><span class="pct-pill pct-high">+20.37%</span><span class="sub-date up">+¥1,893.95</span></td>
           <td style="font-weight:700;color:#d8b4fe;" title="5.10–7.10区间收盘中位数 ¥12,224.25 · ×0.94~0.95 = ¥11,490.80 ~ ¥11,613.04">¥11,551.92<span class="sub-date">中位 ¥12,224</span></td>
+          <td title="5.10–7.10区间收盘中位数 ¥12,224.25 · ×0.94~0.95 = ¥11,490.80 ~ ¥11,613.04"><span class="pct-pill pct-high">+24.23%</span><span class="sub-date up">+¥2,253.42</span></td>
           <td style="font-weight:700;color:#fff;">¥9,298.50<span class="sub-date">在售 344 件 · 差3.6%</span></td>
           <td class="down">-¥0.50<span class="sub-date down">-0.01%</span></td>
-          <td style="font-weight:600;" class="up">+¥1,982.50</td>
-          <td><span class="pct-pill pct-high">+21.32%</span></td>
           <td><span class="tp-pill tp-c">C·打94折</span><span class="sub-date">94折提前出 / 总开关兜底</span></td>
           <td style="font-weight:700;color:#fde68a;">¥10,604.14<span class="sub-date up">距现 +14.04%</span></td>
-          <td title="5.10–7.10去掉最高/最低2天收盘：次高 ¥14,496.90 (06-06) / 次低 ¥7,888.00 (05-24)"><span class="pct-pill pct-high">+20.37%</span><span class="sub-date up">+¥1,893.95</span></td>
-          <td title="5.10–7.10区间收盘中位数 ¥12,224.25 · ×0.94~0.95 = ¥11,490.80 ~ ¥11,613.04"><span class="pct-pill pct-high">+24.23%</span><span class="sub-date up">+¥2,253.42</span></td>
           <td>
             <div class="pos-wrap" title="现价位于 5.10–7.10 最低点~最高点区间的 28.0% 处（中线=50%中位均值）">
               <div class="pos-bar"><div class="pos-mid"></div><div class="pos-dot" style="left:28.0%;background:#f65a59;"></div></div>
@@ -1329,16 +1305,15 @@
           <td>¥12,949.00<span class="sub-date">06-09</span></td>
           <td>¥5,880.00<span class="sub-date">05-26</span></td>
           <td style="font-weight:600;">¥9,414.50</td>
+          <td><span class="pct-pill pct-high">+21.06%</span><span class="sub-date up">+¥1,637.50</span></td>
           <td style="font-weight:700;color:#7dd3fc;" title="5.10–7.10去掉最高/最低2天收盘：次高 ¥11,995.00 (06-05) / 次低 ¥6,887.50 (05-22)">¥9,441.25<span class="sub-date">去高/低2天</span></td>
+          <td title="5.10–7.10去掉最高/最低2天收盘：次高 ¥11,995.00 (06-05) / 次低 ¥6,887.50 (05-22)"><span class="pct-pill pct-high">+21.40%</span><span class="sub-date up">+¥1,664.25</span></td>
           <td style="font-weight:700;color:#d8b4fe;" title="5.10–7.10区间收盘中位数 ¥9,018.75 · ×0.94~0.95 = ¥8,477.62 ~ ¥8,567.81">¥8,522.72<span class="sub-date">中位 ¥9,019</span></td>
+          <td title="5.10–7.10区间收盘中位数 ¥9,018.75 · ×0.94~0.95 = ¥8,477.62 ~ ¥8,567.81"><span class="pct-pill pct-mid">+9.59%</span><span class="sub-date up">+¥745.72</span></td>
           <td style="font-weight:700;color:#fff;">¥7,777.00<span class="sub-date">在售 300 件 · 差1.9%</span></td>
           <td class="up">+¥22.00<span class="sub-date up">+0.28%</span></td>
-          <td style="font-weight:600;" class="up">+¥1,637.50</td>
-          <td><span class="pct-pill pct-high">+21.06%</span></td>
           <td><span class="tp-pill tp-c">C·打94折</span><span class="sub-date">94折提前出 / 总开关兜底</span></td>
           <td style="font-weight:700;color:#fde68a;">¥8,849.63<span class="sub-date up">距现 +13.79%</span></td>
-          <td title="5.10–7.10去掉最高/最低2天收盘：次高 ¥11,995.00 (06-05) / 次低 ¥6,887.50 (05-22)"><span class="pct-pill pct-high">+21.40%</span><span class="sub-date up">+¥1,664.25</span></td>
-          <td title="5.10–7.10区间收盘中位数 ¥9,018.75 · ×0.94~0.95 = ¥8,477.62 ~ ¥8,567.81"><span class="pct-pill pct-mid">+9.59%</span><span class="sub-date up">+¥745.72</span></td>
           <td>
             <div class="pos-wrap" title="现价位于 5.10–7.10 最低点~最高点区间的 26.8% 处（中线=50%中位均值）">
               <div class="pos-bar"><div class="pos-mid"></div><div class="pos-dot" style="left:26.8%;background:#f65a59;"></div></div>
@@ -1364,16 +1339,15 @@
           <td>¥25,300.00<span class="sub-date">06-06</span></td>
           <td>¥16,700.00<span class="sub-date">05-25</span></td>
           <td style="font-weight:600;">¥21,000.00</td>
+          <td><span class="pct-pill pct-high">+20.69%</span><span class="sub-date up">+¥3,600.00</span></td>
           <td style="font-weight:700;color:#7dd3fc;" title="5.10–7.10去掉最高/最低2天收盘：次高 ¥24,033.00 (06-17) / 次低 ¥17,998.50 (05-22)">¥21,015.75<span class="sub-date">去高/低2天</span></td>
+          <td title="5.10–7.10去掉最高/最低2天收盘：次高 ¥24,033.00 (06-17) / 次低 ¥17,998.50 (05-22)"><span class="pct-pill pct-high">+20.78%</span><span class="sub-date up">+¥3,615.75</span></td>
           <td style="font-weight:700;color:#d8b4fe;" title="5.10–7.10区间收盘中位数 ¥21,849.95 · ×0.94~0.95 = ¥20,538.95 ~ ¥20,757.45">¥20,648.20<span class="sub-date">中位 ¥21,850</span></td>
+          <td title="5.10–7.10区间收盘中位数 ¥21,849.95 · ×0.94~0.95 = ¥20,538.95 ~ ¥20,757.45"><span class="pct-pill pct-mid">+18.67%</span><span class="sub-date up">+¥3,248.20</span></td>
           <td style="font-weight:700;color:#fff;">¥17,400.00<span class="sub-date">在售 168 件</span></td>
           <td class="muted">¥0.00<span class="sub-date muted">0.00%</span></td>
-          <td style="font-weight:600;" class="up">+¥3,600.00</td>
-          <td><span class="pct-pill pct-high">+20.69%</span></td>
           <td><span class="tp-pill tp-c">C·打94折</span><span class="sub-date">94折提前出 / 总开关兜底</span></td>
           <td style="font-weight:700;color:#fde68a;">¥19,740.00<span class="sub-date up">距现 +13.45%</span></td>
-          <td title="5.10–7.10去掉最高/最低2天收盘：次高 ¥24,033.00 (06-17) / 次低 ¥17,998.50 (05-22)"><span class="pct-pill pct-high">+20.78%</span><span class="sub-date up">+¥3,615.75</span></td>
-          <td title="5.10–7.10区间收盘中位数 ¥21,849.95 · ×0.94~0.95 = ¥20,538.95 ~ ¥20,757.45"><span class="pct-pill pct-mid">+18.67%</span><span class="sub-date up">+¥3,248.20</span></td>
           <td>
             <div class="pos-wrap" title="现价位于 5.10–7.10 最低点~最高点区间的 8.1% 处（中线=50%中位均值）">
               <div class="pos-bar"><div class="pos-mid"></div><div class="pos-dot" style="left:8.1%;background:#f65a59;"></div></div>
@@ -1399,16 +1373,15 @@
           <td>¥8,887.00<span class="sub-date">06-09</span></td>
           <td>¥4,048.50<span class="sub-date">05-26</span></td>
           <td style="font-weight:600;">¥6,467.75</td>
+          <td><span class="pct-pill pct-mid">+19.81%</span><span class="sub-date up">+¥1,069.25</span></td>
           <td style="font-weight:700;color:#7dd3fc;" title="5.10–7.10去掉最高/最低2天收盘：次高 ¥7,997.40 (06-06) / 次低 ¥4,824.50 (05-22)">¥6,410.95<span class="sub-date">去高/低2天</span></td>
+          <td title="5.10–7.10去掉最高/最低2天收盘：次高 ¥7,997.40 (06-06) / 次低 ¥4,824.50 (05-22)"><span class="pct-pill pct-mid">+18.75%</span><span class="sub-date up">+¥1,012.45</span></td>
           <td style="font-weight:700;color:#d8b4fe;" title="5.10–7.10区间收盘中位数 ¥6,024.75 · ×0.94~0.95 = ¥5,663.26 ~ ¥5,723.51">¥5,693.39<span class="sub-date">中位 ¥6,025</span></td>
+          <td title="5.10–7.10区间收盘中位数 ¥6,024.75 · ×0.94~0.95 = ¥5,663.26 ~ ¥5,723.51"><span class="pct-pill pct-low">+5.46%</span><span class="sub-date up">+¥294.89</span></td>
           <td style="font-weight:700;color:#fff;">¥5,398.50<span class="sub-date">在售 250 件 · 差1.6%</span></td>
           <td class="down">-¥0.50<span class="sub-date down">-0.01%</span></td>
-          <td style="font-weight:600;" class="up">+¥1,069.25</td>
-          <td><span class="pct-pill pct-mid">+19.81%</span></td>
           <td><span class="tp-pill tp-b">B·黄金同步</span><span class="sub-date">98.5折抢跑清60%~70%</span></td>
           <td style="font-weight:700;color:#fde68a;">¥6,370.73<span class="sub-date up">距现 +18.01%</span></td>
-          <td title="5.10–7.10去掉最高/最低2天收盘：次高 ¥7,997.40 (06-06) / 次低 ¥4,824.50 (05-22)"><span class="pct-pill pct-mid">+18.75%</span><span class="sub-date up">+¥1,012.45</span></td>
-          <td title="5.10–7.10区间收盘中位数 ¥6,024.75 · ×0.94~0.95 = ¥5,663.26 ~ ¥5,723.51"><span class="pct-pill pct-low">+5.46%</span><span class="sub-date up">+¥294.89</span></td>
           <td>
             <div class="pos-wrap" title="现价位于 5.10–7.10 最低点~最高点区间的 27.9% 处（中线=50%中位均值）">
               <div class="pos-bar"><div class="pos-mid"></div><div class="pos-dot" style="left:27.9%;background:#f65a59;"></div></div>
@@ -1434,16 +1407,15 @@
           <td>¥4,646.00<span class="sub-date">06-09</span></td>
           <td>¥1,800.00<span class="sub-date">05-25</span></td>
           <td style="font-weight:600;">¥3,223.00</td>
+          <td><span class="pct-pill pct-mid">+19.53%</span><span class="sub-date up">+¥526.50</span></td>
           <td style="font-weight:700;color:#7dd3fc;" title="5.10–7.10去掉最高/最低2天收盘：次高 ¥4,140.00 (06-10) / 次低 ¥2,180.00 (05-24)">¥3,160.00<span class="sub-date">去高/低2天</span></td>
+          <td title="5.10–7.10去掉最高/最低2天收盘：次高 ¥4,140.00 (06-10) / 次低 ¥2,180.00 (05-24)"><span class="pct-pill pct-mid">+17.19%</span><span class="sub-date up">+¥463.50</span></td>
           <td style="font-weight:700;color:#d8b4fe;" title="5.10–7.10区间收盘中位数 ¥3,067.00 · ×0.94~0.95 = ¥2,882.98 ~ ¥2,913.65">¥2,898.32<span class="sub-date">中位 ¥3,067</span></td>
+          <td title="5.10–7.10区间收盘中位数 ¥3,067.00 · ×0.94~0.95 = ¥2,882.98 ~ ¥2,913.65"><span class="pct-pill pct-low">+7.48%</span><span class="sub-date up">+¥201.82</span></td>
           <td style="font-weight:700;color:#fff;">¥2,696.50<span class="sub-date">在售 257 件 · 差4.7%</span></td>
           <td class="down">-¥0.50<span class="sub-date down">-0.02%</span></td>
-          <td style="font-weight:600;" class="up">+¥526.50</td>
-          <td><span class="pct-pill pct-mid">+19.53%</span></td>
           <td><span class="tp-pill tp-b">B·黄金同步</span><span class="sub-date">98.5折抢跑清60%~70%</span></td>
           <td style="font-weight:700;color:#fde68a;">¥3,174.66<span class="sub-date up">距现 +17.73%</span></td>
-          <td title="5.10–7.10去掉最高/最低2天收盘：次高 ¥4,140.00 (06-10) / 次低 ¥2,180.00 (05-24)"><span class="pct-pill pct-mid">+17.19%</span><span class="sub-date up">+¥463.50</span></td>
-          <td title="5.10–7.10区间收盘中位数 ¥3,067.00 · ×0.94~0.95 = ¥2,882.98 ~ ¥2,913.65"><span class="pct-pill pct-low">+7.48%</span><span class="sub-date up">+¥201.82</span></td>
           <td>
             <div class="pos-wrap" title="现价位于 5.10–7.10 最低点~最高点区间的 31.5% 处（中线=50%中位均值）">
               <div class="pos-bar"><div class="pos-mid"></div><div class="pos-dot" style="left:31.5%;background:#f65a59;"></div></div>
@@ -1469,16 +1441,15 @@
           <td>¥21,858.00<span class="sub-date">06-08</span></td>
           <td>¥10,888.00<span class="sub-date">05-25</span></td>
           <td style="font-weight:600;">¥16,373.00</td>
+          <td><span class="pct-pill pct-mid">+17.90%</span><span class="sub-date up">+¥2,485.50</span></td>
           <td style="font-weight:700;color:#7dd3fc;" title="5.10–7.10去掉最高/最低2天收盘：次高 ¥20,888.00 (06-10) / 次低 ¥12,200.00 (05-22)">¥16,544.00<span class="sub-date">去高/低2天</span></td>
+          <td title="5.10–7.10去掉最高/最低2天收盘：次高 ¥20,888.00 (06-10) / 次低 ¥12,200.00 (05-22)"><span class="pct-pill pct-mid">+19.13%</span><span class="sub-date up">+¥2,656.50</span></td>
           <td style="font-weight:700;color:#d8b4fe;" title="5.10–7.10区间收盘中位数 ¥17,274.50 · ×0.94~0.95 = ¥16,238.03 ~ ¥16,410.77">¥16,324.40<span class="sub-date">中位 ¥17,274</span></td>
+          <td title="5.10–7.10区间收盘中位数 ¥17,274.50 · ×0.94~0.95 = ¥16,238.03 ~ ¥16,410.77"><span class="pct-pill pct-mid">+17.55%</span><span class="sub-date up">+¥2,436.90</span></td>
           <td style="font-weight:700;color:#fff;">¥13,887.50<span class="sub-date">在售 334 件 · 差3.5%</span></td>
           <td class="up">+¥307.50<span class="sub-date up">+2.26%</span></td>
-          <td style="font-weight:600;" class="up">+¥2,485.50</td>
-          <td><span class="pct-pill pct-mid">+17.90%</span></td>
           <td><span class="tp-pill tp-b">B·黄金同步</span><span class="sub-date">98.5折抢跑清60%~70%</span></td>
           <td style="font-weight:700;color:#fde68a;">¥16,127.40<span class="sub-date up">距现 +16.13%</span></td>
-          <td title="5.10–7.10去掉最高/最低2天收盘：次高 ¥20,888.00 (06-10) / 次低 ¥12,200.00 (05-22)"><span class="pct-pill pct-mid">+19.13%</span><span class="sub-date up">+¥2,656.50</span></td>
-          <td title="5.10–7.10区间收盘中位数 ¥17,274.50 · ×0.94~0.95 = ¥16,238.03 ~ ¥16,410.77"><span class="pct-pill pct-mid">+17.55%</span><span class="sub-date up">+¥2,436.90</span></td>
           <td>
             <div class="pos-wrap" title="现价位于 5.10–7.10 最低点~最高点区间的 27.3% 处（中线=50%中位均值）">
               <div class="pos-bar"><div class="pos-mid"></div><div class="pos-dot" style="left:27.3%;background:#f65a59;"></div></div>
@@ -1504,16 +1475,15 @@
           <td>¥12,350.00<span class="sub-date">06-09</span></td>
           <td>¥5,500.00<span class="sub-date">05-26</span></td>
           <td style="font-weight:600;">¥8,925.00</td>
+          <td><span class="pct-pill pct-mid">+16.83%</span><span class="sub-date up">+¥1,285.50</span></td>
           <td style="font-weight:700;color:#7dd3fc;" title="5.10–7.10去掉最高/最低2天收盘：次高 ¥11,450.00 (06-07) / 次低 ¥6,469.99 (05-22)">¥8,959.99<span class="sub-date">去高/低2天</span></td>
+          <td title="5.10–7.10去掉最高/最低2天收盘：次高 ¥11,450.00 (06-07) / 次低 ¥6,469.99 (05-22)"><span class="pct-pill pct-mid">+17.29%</span><span class="sub-date up">+¥1,320.49</span></td>
           <td style="font-weight:700;color:#d8b4fe;" title="5.10–7.10区间收盘中位数 ¥8,495.50 · ×0.94~0.95 = ¥7,985.77 ~ ¥8,070.72">¥8,028.25<span class="sub-date">中位 ¥8,496</span></td>
+          <td title="5.10–7.10区间收盘中位数 ¥8,495.50 · ×0.94~0.95 = ¥7,985.77 ~ ¥8,070.72"><span class="pct-pill pct-low">+5.09%</span><span class="sub-date up">+¥388.75</span></td>
           <td style="font-weight:700;color:#fff;">¥7,639.50<span class="sub-date">在售 152 件 · 差5.5%</span></td>
           <td class="muted">¥0.00<span class="sub-date muted">0.00%</span></td>
-          <td style="font-weight:600;" class="up">+¥1,285.50</td>
-          <td><span class="pct-pill pct-mid">+16.83%</span></td>
           <td><span class="tp-pill tp-b">B·黄金同步</span><span class="sub-date">98.5折抢跑清60%~70%</span></td>
           <td style="font-weight:700;color:#fde68a;">¥8,791.12<span class="sub-date up">距现 +15.07%</span></td>
-          <td title="5.10–7.10去掉最高/最低2天收盘：次高 ¥11,450.00 (06-07) / 次低 ¥6,469.99 (05-22)"><span class="pct-pill pct-mid">+17.29%</span><span class="sub-date up">+¥1,320.49</span></td>
-          <td title="5.10–7.10区间收盘中位数 ¥8,495.50 · ×0.94~0.95 = ¥7,985.77 ~ ¥8,070.72"><span class="pct-pill pct-low">+5.09%</span><span class="sub-date up">+¥388.75</span></td>
           <td>
             <div class="pos-wrap" title="现价位于 5.10–7.10 最低点~最高点区间的 31.2% 处（中线=50%中位均值）">
               <div class="pos-bar"><div class="pos-mid"></div><div class="pos-dot" style="left:31.2%;background:#f65a59;"></div></div>
@@ -1539,16 +1509,15 @@
           <td>¥4,230.00<span class="sub-date">06-08</span></td>
           <td>¥1,996.42<span class="sub-date">05-27</span></td>
           <td style="font-weight:600;">¥3,113.21</td>
+          <td><span class="pct-pill pct-mid">+15.33%</span><span class="sub-date up">+¥413.71</span></td>
           <td style="font-weight:700;color:#7dd3fc;" title="5.10–7.10去掉最高/最低2天收盘：次高 ¥3,730.00 (06-06) / 次低 ¥2,366.00 (05-21)">¥3,048.00<span class="sub-date">去高/低2天</span></td>
+          <td title="5.10–7.10去掉最高/最低2天收盘：次高 ¥3,730.00 (06-06) / 次低 ¥2,366.00 (05-21)"><span class="pct-pill pct-mid">+12.91%</span><span class="sub-date up">+¥348.50</span></td>
           <td style="font-weight:700;color:#d8b4fe;" title="5.10–7.10区间收盘中位数 ¥3,105.44 · ×0.94~0.95 = ¥2,919.11 ~ ¥2,950.17">¥2,934.64<span class="sub-date">中位 ¥3,105</span></td>
+          <td title="5.10–7.10区间收盘中位数 ¥3,105.44 · ×0.94~0.95 = ¥2,919.11 ~ ¥2,950.17"><span class="pct-pill pct-mid">+8.71%</span><span class="sub-date up">+¥235.14</span></td>
           <td style="font-weight:700;color:#fff;">¥2,699.50<span class="sub-date">在售 161 件 · 差2.2%</span></td>
           <td class="muted">¥0.00<span class="sub-date muted">0.00%</span></td>
-          <td style="font-weight:600;" class="up">+¥413.71</td>
-          <td><span class="pct-pill pct-mid">+15.33%</span></td>
           <td><span class="tp-pill tp-b">B·黄金同步</span><span class="sub-date">98.5折抢跑清60%~70%</span></td>
           <td style="font-weight:700;color:#fde68a;">¥3,066.51<span class="sub-date up">距现 +13.60%</span></td>
-          <td title="5.10–7.10去掉最高/最低2天收盘：次高 ¥3,730.00 (06-06) / 次低 ¥2,366.00 (05-21)"><span class="pct-pill pct-mid">+12.91%</span><span class="sub-date up">+¥348.50</span></td>
-          <td title="5.10–7.10区间收盘中位数 ¥3,105.44 · ×0.94~0.95 = ¥2,919.11 ~ ¥2,950.17"><span class="pct-pill pct-mid">+8.71%</span><span class="sub-date up">+¥235.14</span></td>
           <td>
             <div class="pos-wrap" title="现价位于 5.10–7.10 最低点~最高点区间的 31.5% 处（中线=50%中位均值）">
               <div class="pos-bar"><div class="pos-mid"></div><div class="pos-dot" style="left:31.5%;background:#f65a59;"></div></div>
@@ -1574,16 +1543,15 @@
           <td>¥28,998.00<span class="sub-date">06-06</span></td>
           <td>¥19,700.00<span class="sub-date">05-26</span></td>
           <td style="font-weight:600;">¥24,349.00</td>
+          <td><span class="pct-pill pct-mid">+14.14%</span><span class="sub-date up">+¥3,016.50</span></td>
           <td style="font-weight:700;color:#7dd3fc;" title="5.10–7.10去掉最高/最低2天收盘：次高 ¥28,099.00 (06-07) / 次低 ¥21,700.00 (05-23)">¥24,899.50<span class="sub-date">去高/低2天</span></td>
+          <td title="5.10–7.10去掉最高/最低2天收盘：次高 ¥28,099.00 (06-07) / 次低 ¥21,700.00 (05-23)"><span class="pct-pill pct-mid">+16.72%</span><span class="sub-date up">+¥3,567.00</span></td>
           <td style="font-weight:700;color:#d8b4fe;" title="5.10–7.10区间收盘中位数 ¥25,444.00 · ×0.94~0.95 = ¥23,917.36 ~ ¥24,171.80">¥24,044.58<span class="sub-date">中位 ¥25,444</span></td>
+          <td title="5.10–7.10区间收盘中位数 ¥25,444.00 · ×0.94~0.95 = ¥23,917.36 ~ ¥24,171.80"><span class="pct-pill pct-mid">+12.71%</span><span class="sub-date up">+¥2,712.08</span></td>
           <td style="font-weight:700;color:#fff;">¥21,332.50<span class="sub-date">在售 320 件</span></td>
           <td class="down">-¥141.50<span class="sub-date down">-0.66%</span></td>
-          <td style="font-weight:600;" class="up">+¥3,016.50</td>
-          <td><span class="pct-pill pct-mid">+14.14%</span></td>
           <td><span class="tp-pill tp-b">B·黄金同步</span><span class="sub-date">98.5折抢跑清60%~70%</span></td>
           <td style="font-weight:700;color:#fde68a;">¥23,983.76<span class="sub-date up">距现 +12.43%</span></td>
-          <td title="5.10–7.10去掉最高/最低2天收盘：次高 ¥28,099.00 (06-07) / 次低 ¥21,700.00 (05-23)"><span class="pct-pill pct-mid">+16.72%</span><span class="sub-date up">+¥3,567.00</span></td>
-          <td title="5.10–7.10区间收盘中位数 ¥25,444.00 · ×0.94~0.95 = ¥23,917.36 ~ ¥24,171.80"><span class="pct-pill pct-mid">+12.71%</span><span class="sub-date up">+¥2,712.08</span></td>
           <td>
             <div class="pos-wrap" title="现价位于 5.10–7.10 最低点~最高点区间的 17.6% 处（中线=50%中位均值）">
               <div class="pos-bar"><div class="pos-mid"></div><div class="pos-dot" style="left:17.6%;background:#f65a59;"></div></div>
@@ -1609,16 +1577,15 @@
           <td>¥10,884.00<span class="sub-date">06-09</span></td>
           <td>¥4,079.50<span class="sub-date">05-25</span></td>
           <td style="font-weight:600;">¥7,481.75</td>
+          <td><span class="pct-pill pct-mid">+12.85%</span><span class="sub-date up">+¥851.75</span></td>
           <td style="font-weight:700;color:#7dd3fc;" title="5.10–7.10去掉最高/最低2天收盘：次高 ¥9,479.00 (06-07) / 次低 ¥4,710.00 (05-24)">¥7,094.50<span class="sub-date">去高/低2天</span></td>
+          <td title="5.10–7.10去掉最高/最低2天收盘：次高 ¥9,479.00 (06-07) / 次低 ¥4,710.00 (05-24)"><span class="pct-pill pct-low">+7.01%</span><span class="sub-date up">+¥464.50</span></td>
           <td style="font-weight:700;color:#d8b4fe;" title="5.10–7.10区间收盘中位数 ¥7,389.75 · ×0.94~0.95 = ¥6,946.36 ~ ¥7,020.26">¥6,983.31<span class="sub-date">中位 ¥7,390</span></td>
+          <td title="5.10–7.10区间收盘中位数 ¥7,389.75 · ×0.94~0.95 = ¥6,946.36 ~ ¥7,020.26"><span class="pct-pill pct-low">+5.33%</span><span class="sub-date up">+¥353.31</span></td>
           <td style="font-weight:700;color:#fff;">¥6,630.00<span class="sub-date">在售 241 件 · 差2.9%</span></td>
           <td class="up">+¥131.50<span class="sub-date up">+2.02%</span></td>
-          <td style="font-weight:600;" class="up">+¥851.75</td>
-          <td><span class="pct-pill pct-mid">+12.85%</span></td>
           <td><span class="tp-pill tp-b">B·黄金同步</span><span class="sub-date">98.5折抢跑清60%~70%</span></td>
           <td style="font-weight:700;color:#fde68a;">¥7,369.52<span class="sub-date up">距现 +11.15%</span></td>
-          <td title="5.10–7.10去掉最高/最低2天收盘：次高 ¥9,479.00 (06-07) / 次低 ¥4,710.00 (05-24)"><span class="pct-pill pct-low">+7.01%</span><span class="sub-date up">+¥464.50</span></td>
-          <td title="5.10–7.10区间收盘中位数 ¥7,389.75 · ×0.94~0.95 = ¥6,946.36 ~ ¥7,020.26"><span class="pct-pill pct-low">+5.33%</span><span class="sub-date up">+¥353.31</span></td>
           <td>
             <div class="pos-wrap" title="现价位于 5.10–7.10 最低点~最高点区间的 37.5% 处（中线=50%中位均值）">
               <div class="pos-bar"><div class="pos-mid"></div><div class="pos-dot" style="left:37.5%;background:#f65a59;"></div></div>
@@ -1644,16 +1611,15 @@
           <td>¥5,879.37<span class="sub-date">06-09</span></td>
           <td>¥2,850.00<span class="sub-date">05-26</span></td>
           <td style="font-weight:600;">¥4,364.68</td>
+          <td><span class="pct-pill pct-mid">+12.04%</span><span class="sub-date up">+¥469.18</span></td>
           <td style="font-weight:700;color:#7dd3fc;" title="5.10–7.10去掉最高/最低2天收盘：次高 ¥5,400.00 (06-06) / 次低 ¥3,350.00 (05-31)">¥4,375.00<span class="sub-date">去高/低2天</span></td>
+          <td title="5.10–7.10去掉最高/最低2天收盘：次高 ¥5,400.00 (06-06) / 次低 ¥3,350.00 (05-31)"><span class="pct-pill pct-mid">+12.31%</span><span class="sub-date up">+¥479.50</span></td>
           <td style="font-weight:700;color:#d8b4fe;" title="5.10–7.10区间收盘中位数 ¥4,200.00 · ×0.94~0.95 = ¥3,948.00 ~ ¥3,990.00">¥3,969.00<span class="sub-date">中位 ¥4,200</span></td>
+          <td title="5.10–7.10区间收盘中位数 ¥4,200.00 · ×0.94~0.95 = ¥3,948.00 ~ ¥3,990.00"><span class="pct-pill pct-low">+1.89%</span><span class="sub-date up">+¥73.50</span></td>
           <td style="font-weight:700;color:#fff;">¥3,895.50<span class="sub-date">在售 131 件 · 差4%</span></td>
           <td class="down">-¥0.50<span class="sub-date down">-0.01%</span></td>
-          <td style="font-weight:600;" class="up">+¥469.18</td>
-          <td><span class="pct-pill pct-mid">+12.04%</span></td>
           <td><span class="tp-pill tp-b">B·黄金同步</span><span class="sub-date">98.5折抢跑清60%~70%</span></td>
           <td style="font-weight:700;color:#fde68a;">¥4,299.21<span class="sub-date up">距现 +10.36%</span></td>
-          <td title="5.10–7.10去掉最高/最低2天收盘：次高 ¥5,400.00 (06-06) / 次低 ¥3,350.00 (05-31)"><span class="pct-pill pct-mid">+12.31%</span><span class="sub-date up">+¥479.50</span></td>
-          <td title="5.10–7.10区间收盘中位数 ¥4,200.00 · ×0.94~0.95 = ¥3,948.00 ~ ¥3,990.00"><span class="pct-pill pct-low">+1.89%</span><span class="sub-date up">+¥73.50</span></td>
           <td>
             <div class="pos-wrap" title="现价位于 5.10–7.10 最低点~最高点区间的 34.5% 处（中线=50%中位均值）">
               <div class="pos-bar"><div class="pos-mid"></div><div class="pos-dot" style="left:34.5%;background:#f65a59;"></div></div>
@@ -1679,16 +1645,15 @@
           <td>¥42,350.00<span class="sub-date">06-06</span></td>
           <td>¥30,200.00<span class="sub-date">05-25</span></td>
           <td style="font-weight:600;">¥36,275.00</td>
+          <td><span class="pct-pill pct-mid">+11.62%</span><span class="sub-date up">+¥3,775.00</span></td>
           <td style="font-weight:700;color:#7dd3fc;" title="5.10–7.10去掉最高/最低2天收盘：次高 ¥40,510.00 (06-08) / 次低 ¥33,299.00 (05-24)">¥36,904.50<span class="sub-date">去高/低2天</span></td>
+          <td title="5.10–7.10去掉最高/最低2天收盘：次高 ¥40,510.00 (06-08) / 次低 ¥33,299.00 (05-24)"><span class="pct-pill pct-mid">+13.55%</span><span class="sub-date up">+¥4,404.50</span></td>
           <td style="font-weight:700;color:#d8b4fe;" title="5.10–7.10区间收盘中位数 ¥38,666.00 · ×0.94~0.95 = ¥36,346.04 ~ ¥36,732.70">¥36,539.37<span class="sub-date">中位 ¥38,666</span></td>
+          <td title="5.10–7.10区间收盘中位数 ¥38,666.00 · ×0.94~0.95 = ¥36,346.04 ~ ¥36,732.70"><span class="pct-pill pct-mid">+12.43%</span><span class="sub-date up">+¥4,039.37</span></td>
           <td style="font-weight:700;color:#fff;">¥32,500.00<span class="sub-date">在售 141 件</span></td>
           <td class="up">+¥200.00<span class="sub-date up">+0.62%</span></td>
-          <td style="font-weight:600;" class="up">+¥3,775.00</td>
-          <td><span class="pct-pill pct-mid">+11.62%</span></td>
           <td><span class="tp-pill tp-b">B·黄金同步</span><span class="sub-date">98.5折抢跑清60%~70%</span></td>
           <td style="font-weight:700;color:#fde68a;">¥35,730.88<span class="sub-date up">距现 +9.94%</span></td>
-          <td title="5.10–7.10去掉最高/最低2天收盘：次高 ¥40,510.00 (06-08) / 次低 ¥33,299.00 (05-24)"><span class="pct-pill pct-mid">+13.55%</span><span class="sub-date up">+¥4,404.50</span></td>
-          <td title="5.10–7.10区间收盘中位数 ¥38,666.00 · ×0.94~0.95 = ¥36,346.04 ~ ¥36,732.70"><span class="pct-pill pct-mid">+12.43%</span><span class="sub-date up">+¥4,039.37</span></td>
           <td>
             <div class="pos-wrap" title="现价位于 5.10–7.10 最低点~最高点区间的 18.9% 处（中线=50%中位均值）">
               <div class="pos-bar"><div class="pos-mid"></div><div class="pos-dot" style="left:18.9%;background:#f65a59;"></div></div>
@@ -1714,16 +1679,15 @@
           <td>¥18,350.00<span class="sub-date">06-07</span></td>
           <td>¥10,150.00<span class="sub-date">05-25</span></td>
           <td style="font-weight:600;">¥14,250.00</td>
+          <td><span class="pct-pill pct-mid">+11.15%</span><span class="sub-date up">+¥1,430.00</span></td>
           <td style="font-weight:700;color:#7dd3fc;" title="5.10–7.10去掉最高/最低2天收盘：次高 ¥17,844.50 (06-08) / 次低 ¥11,788.00 (05-22)">¥14,816.25<span class="sub-date">去高/低2天</span></td>
+          <td title="5.10–7.10去掉最高/最低2天收盘：次高 ¥17,844.50 (06-08) / 次低 ¥11,788.00 (05-22)"><span class="pct-pill pct-mid">+15.57%</span><span class="sub-date up">+¥1,996.25</span></td>
           <td style="font-weight:700;color:#d8b4fe;" title="5.10–7.10区间收盘中位数 ¥15,744.49 · ×0.94~0.95 = ¥14,799.82 ~ ¥14,957.27">¥14,878.54<span class="sub-date">中位 ¥15,744</span></td>
+          <td title="5.10–7.10区间收盘中位数 ¥15,744.49 · ×0.94~0.95 = ¥14,799.82 ~ ¥14,957.27"><span class="pct-pill pct-mid">+16.06%</span><span class="sub-date up">+¥2,058.54</span></td>
           <td style="font-weight:700;color:#fff;">¥12,820.00<span class="sub-date">在售 339 件</span></td>
           <td class="down">-¥68.00<span class="sub-date down">-0.53%</span></td>
-          <td style="font-weight:600;" class="up">+¥1,430.00</td>
-          <td><span class="pct-pill pct-mid">+11.15%</span></td>
           <td><span class="tp-pill tp-b">B·黄金同步</span><span class="sub-date">98.5折抢跑清60%~70%</span></td>
           <td style="font-weight:700;color:#fde68a;">¥14,036.25<span class="sub-date up">距现 +9.49%</span></td>
-          <td title="5.10–7.10去掉最高/最低2天收盘：次高 ¥17,844.50 (06-08) / 次低 ¥11,788.00 (05-22)"><span class="pct-pill pct-mid">+15.57%</span><span class="sub-date up">+¥1,996.25</span></td>
-          <td title="5.10–7.10区间收盘中位数 ¥15,744.49 · ×0.94~0.95 = ¥14,799.82 ~ ¥14,957.27"><span class="pct-pill pct-mid">+16.06%</span><span class="sub-date up">+¥2,058.54</span></td>
           <td>
             <div class="pos-wrap" title="现价位于 5.10–7.10 最低点~最高点区间的 32.6% 处（中线=50%中位均值）">
               <div class="pos-bar"><div class="pos-mid"></div><div class="pos-dot" style="left:32.6%;background:#f65a59;"></div></div>
@@ -1749,16 +1713,15 @@
           <td>¥20,000.00<span class="sub-date">06-07</span></td>
           <td>¥13,200.00<span class="sub-date">05-25</span></td>
           <td style="font-weight:600;">¥16,600.00</td>
+          <td><span class="pct-pill pct-mid">+10.30%</span><span class="sub-date up">+¥1,550.00</span></td>
           <td style="font-weight:700;color:#7dd3fc;" title="5.10–7.10去掉最高/最低2天收盘：次高 ¥19,000.00 (06-10) / 次低 ¥14,200.00 (05-27)">¥16,600.00<span class="sub-date">去高/低2天</span></td>
+          <td title="5.10–7.10去掉最高/最低2天收盘：次高 ¥19,000.00 (06-10) / 次低 ¥14,200.00 (05-27)"><span class="pct-pill pct-mid">+10.30%</span><span class="sub-date up">+¥1,550.00</span></td>
           <td style="font-weight:700;color:#d8b4fe;" title="5.10–7.10区间收盘中位数 ¥17,500.00 · ×0.94~0.95 = ¥16,450.00 ~ ¥16,625.00">¥16,537.50<span class="sub-date">中位 ¥17,500</span></td>
+          <td title="5.10–7.10区间收盘中位数 ¥17,500.00 · ×0.94~0.95 = ¥16,450.00 ~ ¥16,625.00"><span class="pct-pill pct-mid">+9.88%</span><span class="sub-date up">+¥1,487.50</span></td>
           <td style="font-weight:700;color:#fff;">¥15,050.00<span class="sub-date">在售 318 件</span></td>
           <td class="muted">¥0.00<span class="sub-date muted">0.00%</span></td>
-          <td style="font-weight:600;" class="up">+¥1,550.00</td>
-          <td><span class="pct-pill pct-mid">+10.30%</span></td>
           <td><span class="tp-pill tp-b">B·黄金同步</span><span class="sub-date">98.5折抢跑清60%~70%</span></td>
           <td style="font-weight:700;color:#fde68a;">¥16,351.00<span class="sub-date up">距现 +8.64%</span></td>
-          <td title="5.10–7.10去掉最高/最低2天收盘：次高 ¥19,000.00 (06-10) / 次低 ¥14,200.00 (05-27)"><span class="pct-pill pct-mid">+10.30%</span><span class="sub-date up">+¥1,550.00</span></td>
-          <td title="5.10–7.10区间收盘中位数 ¥17,500.00 · ×0.94~0.95 = ¥16,450.00 ~ ¥16,625.00"><span class="pct-pill pct-mid">+9.88%</span><span class="sub-date up">+¥1,487.50</span></td>
           <td>
             <div class="pos-wrap" title="现价位于 5.10–7.10 最低点~最高点区间的 27.2% 处（中线=50%中位均值）">
               <div class="pos-bar"><div class="pos-mid"></div><div class="pos-dot" style="left:27.2%;background:#f65a59;"></div></div>
@@ -1784,16 +1747,15 @@
           <td>¥13,788.00<span class="sub-date">06-06</span></td>
           <td>¥8,600.00<span class="sub-date">05-26</span></td>
           <td style="font-weight:600;">¥11,194.00</td>
+          <td><span class="pct-pill pct-mid">+9.85%</span><span class="sub-date up">+¥1,004.01</span></td>
           <td style="font-weight:700;color:#7dd3fc;" title="5.10–7.10去掉最高/最低2天收盘：次高 ¥13,380.00 (06-08) / 次低 ¥9,746.50 (05-27)">¥11,563.25<span class="sub-date">去高/低2天</span></td>
+          <td title="5.10–7.10去掉最高/最低2天收盘：次高 ¥13,380.00 (06-08) / 次低 ¥9,746.50 (05-27)"><span class="pct-pill pct-mid">+13.48%</span><span class="sub-date up">+¥1,373.26</span></td>
           <td style="font-weight:700;color:#d8b4fe;" title="5.10–7.10区间收盘中位数 ¥11,992.00 · ×0.94~0.95 = ¥11,272.48 ~ ¥11,392.40">¥11,332.44<span class="sub-date">中位 ¥11,992</span></td>
+          <td title="5.10–7.10区间收盘中位数 ¥11,992.00 · ×0.94~0.95 = ¥11,272.48 ~ ¥11,392.40"><span class="pct-pill pct-mid">+11.21%</span><span class="sub-date up">+¥1,142.45</span></td>
           <td style="font-weight:700;color:#fff;">¥10,189.99<span class="sub-date">在售 768 件 · 差0.6%</span></td>
           <td class="muted">¥0.00<span class="sub-date muted">0.00%</span></td>
-          <td style="font-weight:600;" class="up">+¥1,004.01</td>
-          <td><span class="pct-pill pct-mid">+9.85%</span></td>
           <td><span class="tp-pill tp-b">B·黄金同步</span><span class="sub-date">98.5折抢跑清60%~70%</span></td>
           <td style="font-weight:700;color:#fde68a;">¥11,026.09<span class="sub-date up">距现 +8.21%</span></td>
-          <td title="5.10–7.10去掉最高/最低2天收盘：次高 ¥13,380.00 (06-08) / 次低 ¥9,746.50 (05-27)"><span class="pct-pill pct-mid">+13.48%</span><span class="sub-date up">+¥1,373.26</span></td>
-          <td title="5.10–7.10区间收盘中位数 ¥11,992.00 · ×0.94~0.95 = ¥11,272.48 ~ ¥11,392.40"><span class="pct-pill pct-mid">+11.21%</span><span class="sub-date up">+¥1,142.45</span></td>
           <td>
             <div class="pos-wrap" title="现价位于 5.10–7.10 最低点~最高点区间的 30.6% 处（中线=50%中位均值）">
               <div class="pos-bar"><div class="pos-mid"></div><div class="pos-dot" style="left:30.6%;background:#f65a59;"></div></div>
@@ -1819,16 +1781,15 @@
           <td>¥4,920.00<span class="sub-date">06-09</span></td>
           <td>¥2,050.00<span class="sub-date">05-25</span></td>
           <td style="font-weight:600;">¥3,485.00</td>
+          <td><span class="pct-pill pct-mid">+9.61%</span><span class="sub-date up">+¥305.50</span></td>
           <td style="font-weight:700;color:#7dd3fc;" title="5.10–7.10去掉最高/最低2天收盘：次高 ¥4,349.50 (06-08) / 次低 ¥2,227.50 (05-24)">¥3,288.50<span class="sub-date">去高/低2天</span></td>
+          <td title="5.10–7.10去掉最高/最低2天收盘：次高 ¥4,349.50 (06-08) / 次低 ¥2,227.50 (05-24)"><span class="pct-pill pct-low">+3.43%</span><span class="sub-date up">+¥109.00</span></td>
           <td style="font-weight:700;color:#d8b4fe;" title="5.10–7.10区间收盘中位数 ¥3,147.50 · ×0.94~0.95 = ¥2,958.65 ~ ¥2,990.12">¥2,974.39<span class="sub-date">中位 ¥3,148</span></td>
+          <td title="5.10–7.10区间收盘中位数 ¥3,147.50 · ×0.94~0.95 = ¥2,958.65 ~ ¥2,990.12"><span class="pct-pill pct-neg">-6.45%</span><span class="sub-date down">-¥205.11</span></td>
           <td style="font-weight:700;color:#fff;">¥3,179.50<span class="sub-date">在售 254 件 · 差1.9%</span></td>
           <td class="down">-¥0.50<span class="sub-date down">-0.02%</span></td>
-          <td style="font-weight:600;" class="up">+¥305.50</td>
-          <td><span class="pct-pill pct-mid">+9.61%</span></td>
           <td><span class="tp-pill tp-b">B·黄金同步</span><span class="sub-date">98.5折抢跑清60%~70%</span></td>
           <td style="font-weight:700;color:#fde68a;">¥3,432.72<span class="sub-date up">距现 +7.96%</span></td>
-          <td title="5.10–7.10去掉最高/最低2天收盘：次高 ¥4,349.50 (06-08) / 次低 ¥2,227.50 (05-24)"><span class="pct-pill pct-low">+3.43%</span><span class="sub-date up">+¥109.00</span></td>
-          <td title="5.10–7.10区间收盘中位数 ¥3,147.50 · ×0.94~0.95 = ¥2,958.65 ~ ¥2,990.12"><span class="pct-pill pct-neg">-6.45%</span><span class="sub-date down">-¥205.11</span></td>
           <td>
             <div class="pos-wrap" title="现价位于 5.10–7.10 最低点~最高点区间的 39.4% 处（中线=50%中位均值）">
               <div class="pos-bar"><div class="pos-mid"></div><div class="pos-dot" style="left:39.4%;background:#f65a59;"></div></div>
@@ -1854,16 +1815,15 @@
           <td>¥54,699.00<span class="sub-date">06-06</span></td>
           <td>¥38,000.00<span class="sub-date">05-25</span></td>
           <td style="font-weight:600;">¥46,349.50</td>
+          <td><span class="pct-pill pct-mid">+8.63%</span><span class="sub-date up">+¥3,683.50</span></td>
           <td style="font-weight:700;color:#7dd3fc;" title="5.10–7.10去掉最高/最低2天收盘：次高 ¥54,000.00 (06-17) / 次低 ¥42,999.50 (05-24)">¥48,499.75<span class="sub-date">去高/低2天</span></td>
+          <td title="5.10–7.10去掉最高/最低2天收盘：次高 ¥54,000.00 (06-17) / 次低 ¥42,999.50 (05-24)"><span class="pct-pill pct-mid">+13.67%</span><span class="sub-date up">+¥5,833.75</span></td>
           <td style="font-weight:700;color:#d8b4fe;" title="5.10–7.10区间收盘中位数 ¥50,550.00 · ×0.94~0.95 = ¥47,517.00 ~ ¥48,022.50">¥47,769.75<span class="sub-date">中位 ¥50,550</span></td>
+          <td title="5.10–7.10区间收盘中位数 ¥50,550.00 · ×0.94~0.95 = ¥47,517.00 ~ ¥48,022.50"><span class="pct-pill pct-mid">+11.96%</span><span class="sub-date up">+¥5,103.75</span></td>
           <td style="font-weight:700;color:#fff;">¥42,666.00<span class="sub-date">在售 184 件</span></td>
           <td class="down">-¥328.50<span class="sub-date down">-0.76%</span></td>
-          <td style="font-weight:600;" class="up">+¥3,683.50</td>
-          <td><span class="pct-pill pct-mid">+8.63%</span></td>
           <td><span class="tp-pill tp-b">B·黄金同步</span><span class="sub-date">98.5折抢跑清60%~70%</span></td>
           <td style="font-weight:700;color:#fde68a;">¥45,654.26<span class="sub-date up">距现 +7.00%</span></td>
-          <td title="5.10–7.10去掉最高/最低2天收盘：次高 ¥54,000.00 (06-17) / 次低 ¥42,999.50 (05-24)"><span class="pct-pill pct-mid">+13.67%</span><span class="sub-date up">+¥5,833.75</span></td>
-          <td title="5.10–7.10区间收盘中位数 ¥50,550.00 · ×0.94~0.95 = ¥47,517.00 ~ ¥48,022.50"><span class="pct-pill pct-mid">+11.96%</span><span class="sub-date up">+¥5,103.75</span></td>
           <td>
             <div class="pos-wrap" title="现价位于 5.10–7.10 最低点~最高点区间的 27.9% 处（中线=50%中位均值）">
               <div class="pos-bar"><div class="pos-mid"></div><div class="pos-dot" style="left:27.9%;background:#f65a59;"></div></div>
@@ -1889,16 +1849,15 @@
           <td>¥3,530.00<span class="sub-date">06-16</span></td>
           <td>¥1,388.99<span class="sub-date">05-26</span></td>
           <td style="font-weight:600;">¥2,459.50</td>
+          <td><span class="pct-pill pct-low">+7.87%</span><span class="sub-date up">+¥179.50</span></td>
           <td style="font-weight:700;color:#7dd3fc;" title="5.10–7.10去掉最高/最低2天收盘：次高 ¥3,199.99 (06-09) / 次低 ¥1,630.00 (05-22)">¥2,414.99<span class="sub-date">去高/低2天</span></td>
+          <td title="5.10–7.10去掉最高/最低2天收盘：次高 ¥3,199.99 (06-09) / 次低 ¥1,630.00 (05-22)"><span class="pct-pill pct-low">+5.92%</span><span class="sub-date up">+¥134.99</span></td>
           <td style="font-weight:700;color:#d8b4fe;" title="5.10–7.10区间收盘中位数 ¥2,486.75 · ×0.94~0.95 = ¥2,337.55 ~ ¥2,362.41">¥2,349.98<span class="sub-date">中位 ¥2,487</span></td>
+          <td title="5.10–7.10区间收盘中位数 ¥2,486.75 · ×0.94~0.95 = ¥2,337.55 ~ ¥2,362.41"><span class="pct-pill pct-low">+3.07%</span><span class="sub-date up">+¥69.98</span></td>
           <td style="font-weight:700;color:#fff;">¥2,280.00<span class="sub-date">在售 250 件 · 差3.1%</span></td>
           <td class="down">-¥5.00<span class="sub-date down">-0.22%</span></td>
-          <td style="font-weight:600;" class="up">+¥179.50</td>
-          <td><span class="pct-pill pct-low">+7.87%</span></td>
           <td><span class="tp-pill tp-a">A·防卖飞</span><span class="sub-date">中位先减30% / 70%博+8%</span></td>
           <td style="font-weight:700;color:#fde68a;">¥2,656.26<span class="sub-date up">距现 +16.50%</span></td>
-          <td title="5.10–7.10去掉最高/最低2天收盘：次高 ¥3,199.99 (06-09) / 次低 ¥1,630.00 (05-22)"><span class="pct-pill pct-low">+5.92%</span><span class="sub-date up">+¥134.99</span></td>
-          <td title="5.10–7.10区间收盘中位数 ¥2,486.75 · ×0.94~0.95 = ¥2,337.55 ~ ¥2,362.41"><span class="pct-pill pct-low">+3.07%</span><span class="sub-date up">+¥69.98</span></td>
           <td>
             <div class="pos-wrap" title="现价位于 5.10–7.10 最低点~最高点区间的 41.6% 处（中线=50%中位均值）">
               <div class="pos-bar"><div class="pos-mid"></div><div class="pos-dot" style="left:41.6%;background:#f65a59;"></div></div>
@@ -2196,7 +2155,7 @@ function render() {
 
   var tbody = document.getElementById('tableBody');
   if (!rows.length) {
-    tbody.innerHTML = '<tr><td colspan="17" style="text-align:center;padding:28px;color:#8f9db7;">没有符合当前筛选条件的手套</td></tr>';
+    tbody.innerHTML = '<tr><td colspan="16" style="text-align:center;padding:28px;color:#8f9db7;">没有符合当前筛选条件的手套</td></tr>';
   } else {
     var html = '';
     for (var k = 0; k < rows.length; k++) {
@@ -2221,16 +2180,15 @@ function render() {
         '<td>' + fmtMoney(r.high) + '<span class="sub-date">' + esc(r.high_date) + '</span></td>' +
         '<td>' + fmtMoney(r.low) + '<span class="sub-date">' + esc(r.low_date) + '</span></td>' +
         '<td style="font-weight:600;">' + fmtMoney(r.mid) + '</td>' +
+        '<td><span class="pct-pill ' + pctPillClass(r.pct) + '">' + fmtPct(r.pct) + '</span><span class="sub-date ' + (r.diff >= 0 ? 'up' : 'down') + '">' + fmtSignedMoney(r.diff) + '</span></td>' +
         '<td style="font-weight:700;color:#7dd3fc;" title="' + esc(trimTip) + '">' + fmtMoney(r.trim_mid) + '<span class="sub-date">去高/低2天</span></td>' +
+        '<td title="' + esc(trimTip) + '"><span class="pct-pill ' + pctPillClass(r.trim_mid_pct) + '">' + fmtPct(r.trim_mid_pct) + '</span><span class="sub-date ' + trimPctCls + '">' + fmtSignedMoney(r.trim_mid_diff) + '</span></td>' +
         '<td style="font-weight:700;color:#d8b4fe;" title="' + esc(medTip) + '">' + fmtMoney(r.median_945) + '<span class="sub-date">中位 ' + fmtMoneyInt(r.median_raw) + '</span></td>' +
+        '<td title="' + esc(medTip) + '"><span class="pct-pill ' + pctPillClass(r.median_945_pct) + '">' + fmtPct(r.median_945_pct) + '</span><span class="sub-date ' + medPctCls + '">' + fmtSignedMoney(r.median_945_diff) + '</span></td>' +
         '<td style="font-weight:700;color:#fff;">' + fmtMoney(r.cur) + '<span class="sub-date">' + esc(r.curSub) + '</span></td>' +
         '<td class="' + dCls + '">' + (r.day_delta !== null ? fmtSignedMoney(r.day_delta) : '-') + '<span class="sub-date ' + dCls + '">' + (r.day_delta_pct !== null ? fmtPct(r.day_delta_pct) : '') + '</span></td>' +
-        '<td style="font-weight:600;" class="' + (r.diff >= 0 ? 'up' : 'down') + '">' + fmtSignedMoney(r.diff) + '</td>' +
-        '<td><span class="pct-pill ' + pctPillClass(r.pct) + '">' + fmtPct(r.pct) + '</span></td>' +
         '<td><span class="tp-pill ' + r.tp.pillCls + '">' + esc(r.tp.short) + '</span><span class="sub-date">' + esc(r.tp.action) + '</span></td>' +
         '<td style="font-weight:700;color:#fde68a;">' + fmtMoney(r.tp_price) + '<span class="sub-date ' + tpPctCls + '">距现 ' + fmtPct(r.tp_pct) + '</span></td>' +
-        '<td title="' + esc(trimTip) + '"><span class="pct-pill ' + pctPillClass(r.trim_mid_pct) + '">' + fmtPct(r.trim_mid_pct) + '</span><span class="sub-date ' + trimPctCls + '">' + fmtSignedMoney(r.trim_mid_diff) + '</span></td>' +
-        '<td title="' + esc(medTip) + '"><span class="pct-pill ' + pctPillClass(r.median_945_pct) + '">' + fmtPct(r.median_945_pct) + '</span><span class="sub-date ' + medPctCls + '">' + fmtSignedMoney(r.median_945_diff) + '</span></td>' +
         '<td><div class="pos-wrap" title="现价位于 5.10–7.10 最低点~最高点区间的 ' + r.pos.toFixed(1) + '% 处（中线=50%中位均值）"><div class="pos-bar"><div class="pos-mid"></div><div class="pos-dot" style="left:' + clampedPos.toFixed(1) + '%;background:' + dotColor + ';"></div></div><div class="pos-lbl"><span>低</span><span>' + r.pos.toFixed(0) + '%</span><span>高</span></div></div></td>' +
         '<td><span class="' + tCls + '">日 ' + fmtPct(r.today_ratio) + '</span><span class="sub-date ' + wCls + '">7日 ' + fmtPct(r.week_ratio) + '</span></td>' +
         '</tr>';
@@ -2305,11 +2263,11 @@ function toggleChart() {
 }
 function exportCsv() {
   var rows = getFilteredRows(getAllEnriched());
-  var lines = ['序号,手套类型,饰品名称,磨损,5.10-7.10最高点,最高点日期,5.10-7.10最低点,最低点日期,(最高+最低)/2,去极值收盘次高,去极值次高日期,去极值收盘次低,去极值次低日期,去极值(次高+次低)/2,区间收盘中位数,中位数x0.94,中位数x0.945,中位数x0.95,悠悠有品现价,悠悠在售量,悠悠最高求购,悠悠求购单数,买卖价差(%),差值(中位-现价),差值占现价百分比(%),止盈分组,修正止盈价,距修正止盈空间(%),去极值差值,去极值占现价(%),中位数x0.945差值,中位数x0.945占现价(%),止盈操作建议,今日涨跌%,近7日涨跌%'];
+  var lines = ['序号,手套类型,饰品名称,磨损,5.10-7.10最高点,最高点日期,5.10-7.10最低点,最低点日期,(最高+最低)/2,差值(中位-现价),差值占现价百分比(%),去极值收盘次高,去极值次高日期,去极值收盘次低,去极值次低日期,去极值(次高+次低)/2,去极值差值,去极值占现价(%),区间收盘中位数,中位数x0.94,中位数x0.945,中位数x0.95,中位数x0.945差值,中位数x0.945占现价(%),悠悠有品现价,悠悠在售量,悠悠最高求购,悠悠求购单数,买卖价差(%),止盈分组,修正止盈价,距修正止盈空间(%),止盈操作建议,今日涨跌%,近7日涨跌%'];
   for (var i = 0; i < rows.length; i++) {
     var r = rows[i];
     var spTxt = (r.yp_spread !== null && r.yp_spread !== undefined) ? (r.yp_spread + '%') : '含定损求购';
-    lines.push((i + 1) + ',' + r.glove_type + ',"' + r.name + '",' + r.wear + ',' + r.high + ',' + r.high_date + ',' + r.low + ',' + r.low_date + ',' + r.mid + ',' + (r.trim_high || '') + ',' + (r.trim_high_date || '') + ',' + (r.trim_low || '') + ',' + (r.trim_low_date || '') + ',' + r.trim_mid + ',' + r.median_raw + ',' + r.median_94 + ',' + r.median_945 + ',' + r.median_95 + ',' + r.cur + ',' + (r.yp_count || 0) + ',' + (r.yp_buy || 0) + ',' + (r.yp_buy_count || 0) + ',' + spTxt + ',' + r.diff + ',' + r.pct + '%,' + r.tp_label + ',' + r.tp_price + ',' + r.tp_pct + '%,' + r.trim_mid_diff + ',' + r.trim_mid_pct + '%,' + r.median_945_diff + ',' + r.median_945_pct + '%,"' + r.tp_action + '",' + r.today_ratio + '%,' + r.week_ratio + '%');
+    lines.push((i + 1) + ',' + r.glove_type + ',"' + r.name + '",' + r.wear + ',' + r.high + ',' + r.high_date + ',' + r.low + ',' + r.low_date + ',' + r.mid + ',' + r.diff + ',' + r.pct + '%,' + (r.trim_high || '') + ',' + (r.trim_high_date || '') + ',' + (r.trim_low || '') + ',' + (r.trim_low_date || '') + ',' + r.trim_mid + ',' + r.trim_mid_diff + ',' + r.trim_mid_pct + '%,' + r.median_raw + ',' + r.median_94 + ',' + r.median_945 + ',' + r.median_95 + ',' + r.median_945_diff + ',' + r.median_945_pct + '%,' + r.cur + ',' + (r.yp_count || 0) + ',' + (r.yp_buy || 0) + ',' + (r.yp_buy_count || 0) + ',' + spTxt + ',' + r.tp_label + ',' + r.tp_price + ',' + r.tp_pct + '%,"' + r.tp_action + '",' + r.today_ratio + '%,' + r.week_ratio + '%');
   }
   var blob = new Blob(['\uFEFF' + lines.join('\r\n')], { type: 'text/csv;charset=utf-8' });
   var a = document.createElement('a');
